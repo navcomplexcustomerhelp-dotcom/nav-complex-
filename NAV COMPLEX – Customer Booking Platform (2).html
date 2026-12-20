@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NAV COMPLEX | Your Design, Our Premium Print</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Noto Sans Devanagari Fonts for crisp English & Hindi typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- QRCode.js for real scannable QR codes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090909',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8C96A',
+              dark: '#A68723',
+            },
+            verifiedBlue: '#2563EB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Global Theme & Custom Scrollbar */
+    body {
+      background-color: #090909;
+      color: #ffffff;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 1rem;
+    }
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 50%, #aa861f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c354 0%, #d4af37 55%, #b59225 100%);
+      color: #090909;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+    .gold-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Verified Tick Pulse Animation */
+    @keyframes verifiedPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-verified-pop {
+      animation: verifiedPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090909; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
+
+    /* Input Focus Styles */
+    .nc-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .nc-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nc-input:read-only {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* QR Code container padding for clean white border */
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D4AF37] selection:text-[#090909]">
+
+  <!-- ================= GLOBAL TOAST NOTIFICATION ================= -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- ================= FULL-SCREEN ACCOUNT VERIFIED MODAL ================= -->
+  <div id="verified-account-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+    <div class="glass-card max-w-md w-full p-8 text-center border-[#2563EB]/40 shadow-2xl shadow-blue-900/30">
+      <!-- Very Large Blue Verified Tick -->
+      <div class="animate-verified-pop mx-auto mb-6 w-28 h-28 rounded-full bg-[#2563EB]/15 flex items-center justify-center ring-4 ring-[#2563EB]/30">
+        <svg class="w-20 h-20 text-[#2563EB]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41L10.59 13.76l6.59-6.59L18.59 8.59l-8 8z"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3 leading-snug">आपका अकाउंट कन्फर्म हो गया है!</h2>
+      <p class="text-zinc-300 text-sm sm:text-base mb-8 leading-relaxed">
+        आपका मोबाइल नंबर सफलतापूर्वक Verify हो गया है। NAV COMPLEX में आपका स्वागत है!
+      </p>
+      <button onclick="window.ncApp.closeVerifiedModal()" class="gold-btn w-full py-3.5 rounded-xl text-base flex items-center justify-center gap-2">
+        <span>Continue to Dashboard</span>
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= AUTH / LOGIN SCREEN ================= -->
+  <section id="auth-screen" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md animate-fade-in">
+      <!-- Brand Header -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl glass-card border-[#D4AF37]/40 mb-4 shadow-lg shadow-[#D4AF37]/10">
+          <span class="text-2xl font-extrabold gold-gradient-text tracking-tighter">NC</span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight gold-gradient-text">NAV COMPLEX</h1>
+        <p class="text-zinc-400 text-sm mt-1 tracking-wide">Your Design, Our Premium Print</p>
+      </div>
+
+      <!-- Demo/Backend Integration Notice Banner -->
+      <div id="otp-backend-notice" class="mb-4 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 p-3 text-xs text-zinc-200 flex items-start gap-2.5">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5"></i>
+        <div>
+          <p class="font-semibold text-[#D4AF37]">OTP.dev API Ready Mode</p>
+          <p class="text-zinc-300 mt-0.5">Configured to call <code class="text-white">POST /api/otp/send</code> & <code class="text-white">POST /api/otp/verify</code>. If no live backend server is reachable in this preview, a safe fallback notice lets you test the full booking platform.</p>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div class="glass-card p-6 sm:p-8 shadow-2xl">
+        <!-- Step 1: Mobile Number Input -->
+        <div id="auth-step-phone">
+          <h2 class="text-xl font-bold text-white mb-1">Customer Login / Register</h2>
+          <p class="text-zinc-400 text-sm mb-6">Enter your 10-digit Indian mobile number to receive a 4-digit OTP.</p>
+
+          <label class="block text-xs font-medium text-zinc-300 mb-2 uppercase tracking-wider">Mobile Number</label>
+          <div class="flex items-center gap-2 mb-5">
+            <div class="nc-input px-3.5 py-3 flex items-center gap-1.5 text-sm font-semibold text-[#D4AF37] shrink-0 select-none">
+              <span>🇮🇳</span>
+              <span>+91</span>
+            </div>
+            <input
+              id="login-phone-input"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="98765 43210"
+              class="nc-input w-full px-4 py-3 text-base tracking-widest font-medium"
+            />
+          </div>
+
+          <button id="send-otp-btn" onclick="window.ncApp.handleSendOtp()" class="gold-btn w-full py-3.5 rounded-xl flex items-center justify-center gap-2">
+            <span>Send OTP</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+          <p id="phone-error" class="text-red-400 text-xs mt-3 hidden"></p>
+        </div>
+
+        <!-- Step 2: 4-Digit OTP Entry -->
+        <div id="auth-step-otp" class="hidden">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xl font-bold text-white">Verify OTP</h2>
+            <button onclick="window.ncApp.resetToPhoneStep()" class="text-xs text-[#D4AF37] hover:underline flex items-center gap-1">
+              <i data-lucide="edit-2" class="w-3 h-3"></i> Change
+            </button>
+          </div>
+          <p class="text-zinc-400 text-sm mb-4">
+            Code sent to <span id="otp-sent-number" class="text-white font-semibold">+91 XXXXXXXXXX</span>
+          </p>
+
+          <!-- Fallback OTP Hint (Only shown if backend API is unavailable in preview) -->
+          <div id="fallback-otp-hint" class="hidden mb-4 p-2.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-xs text-blue-200 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+            <span>Preview Fallback OTP: <strong id="fallback-otp-code" class="text-white tracking-widest"></strong> (Live backend not detected)</span>
+          </div>
+
+          <!-- 4-Digit Auto-Focus Inputs -->
+          <div class="grid grid-cols-4 gap-3 mb-4" id="otp-inputs-container">
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-digit nc-input h-14 text-center text-2xl font-bold text-[#D4AF37]" data-idx="0" />
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-digit nc-input h-14 text-center text-2xl font-bold text-[#D4AF37]" data-idx="1" />
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-digit nc-input h-14 text-center text-2xl font-bold text-[#D4AF37]" data-idx="2" />
+            <input type="tel" inputmode="numeric" maxlength="1" class="otp-digit nc-input h-14 text-center text-2xl font-bold text-[#D4AF37]" data-idx="3" />
+          </div>
+
+          <!-- Timers & Attempts Meta -->
+          <div class="flex items-center justify-between text-xs text-zinc-400 mb-5">
+            <span>Expires in: <strong id="otp-expiry-timer" class="text-white">05:00</strong></span>
+            <span>Attempts left: <strong id="otp-attempts-left" class="text-[#D4AF37]">5</strong>/5</span>
+          </div>
+
+          <button id="verify-otp-btn" onclick="window.ncApp.handleVerifyOtp()" class="gold-btn w-full py-3.5 rounded-xl flex items-center justify-center gap-2 mb-3">
+            <span>Verify & Login</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </button>
+
+          <button id="resend-otp-btn" disabled onclick="window.ncApp.handleResendOtp()" class="w-full py-2.5 text-sm rounded-xl border border-white/10 text-zinc-400 hover:text-white hover:border-[#D4AF37]/40 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            Resend OTP in <span id="resend-countdown">45</span>s
+          </button>
+          <p id="otp-error" class="text-red-400 text-xs mt-3 hidden text-center"></p>
+        </div>
+      </div>
+
+      <p class="text-center text-zinc-500 text-xs mt-6">
+        Secured with OTP.dev SMS API & Firebase Cloud Security
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden lg:flex flex-col w-68 xl:w-72 shrink-0 border-r border-[#D4AF37]/15 bg-[#0c0c0c]/90 backdrop-blur-xl sticky top-0 h-screen p-5">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-2 mb-8">
+        <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+          <span class="font-extrabold gold-gradient-text text-lg">NC</span>
+        </div>
+        <div>
+          <h2 class="font-extrabold tracking-tight text-white leading-none">NAV COMPLEX</h2>
+          <p class="text-[11px] text-zinc-400 mt-1">Premium Print Studio</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 space-y-1 overflow-y-auto pr-1" id="desktop-nav">
+        <button data-view="dashboard" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+        </button>
+        <button data-view="new-booking" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> New Booking
+        </button>
+        <button data-view="my-bookings" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="package" class="w-4 h-4"></i> My Bookings
+        </button>
+        <button data-view="history" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="history" class="w-4 h-4"></i> Booking History
+        </button>
+        <button data-view="tracking" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="map-pin" class="w-4 h-4"></i> Live Order Tracking
+        </button>
+        <button data-view="qr-codes" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="qr-code" class="w-4 h-4"></i> My QR Codes
+        </button>
+        <button data-view="notifications" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="bell" class="w-4 h-4"></i> Notifications</span>
+          <span class="notif-badge hidden px-2 py-0.5 text-[10px] font-bold bg-[#D4AF37] text-black rounded-full">0</span>
+        </button>
+        <button data-view="profile" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="user" class="w-4 h-4"></i> My Profile
+        </button>
+        <button data-view="support" class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> Help & Support
+        </button>
+      </nav>
+
+      <!-- Logout -->
+      <div class="pt-4 mt-4 border-t border-white/10">
+        <button onclick="window.ncApp.handleLogout()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-500/10 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-8">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-[#090909]/80 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3 lg:hidden">
+          <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+            <span class="font-extrabold gold-gradient-text text-sm">NC</span>
+          </div>
+          <span class="font-bold text-white tracking-tight">NAV COMPLEX</span>
+        </div>
+
+        <div class="hidden lg:block">
+          <h1 id="page-title" class="text-lg font-bold text-white">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="window.ncApp.navigate('notifications')" class="relative p-2 rounded-xl hover:bg-white/5 text-zinc-300 transition">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span class="notif-badge hidden absolute top-1 right-1 w-4 h-4 text-[10px] font-bold bg-[#D4AF37] text-black rounded-full flex items-center justify-center">0</span>
+          </button>
+          <button onclick="window.ncApp.navigate('profile')" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full glass-card border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition">
+            <img id="header-avatar" src="https://placehold.co/80x80/1a1a1a/D4AF37?text=NC" alt="Profile" class="w-7 h-7 rounded-full object-cover border border-[#D4AF37]/50" />
+            <span id="header-name" class="text-xs font-medium text-white hidden sm:inline max-w-[110px] truncate">Customer</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="app-view space-y-6 animate-fade-in">
+          <!-- Welcome Banner -->
+          <div class="glass-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-[#D4AF37]/30 relative overflow-hidden">
+            <div class="flex items-center gap-4 relative z-10">
+              <img id="dash-avatar" src="https://placehold.co/120x120/1a1a1a/D4AF37?text=NC" alt="Avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#D4AF37]/60 shadow-lg" />
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-xl sm:text-2xl font-bold text-white">Welcome, <span id="dash-customer-name">Customer</span></h2>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#2563EB]/20 text-blue-400 border border-[#2563EB]/40">
+                    <svg class="w-3.5 h-3.5 text-[#2563EB]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41L10.59 13.76l6.59-6.59L18.59 8.59l-8 8z"/></svg>
+                    Verified
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-1">Customer ID: <span id="dash-customer-id" class="text-[#D4AF37] font-mono font-semibold">NC-CUST-0000</span></p>
+                <p class="text-zinc-500 text-xs mt-0.5" id="dash-mobile">+91 XXXXXXXXXX</p>
+              </div>
+            </div>
+            <button onclick="window.ncApp.navigate('new-booking')" class="gold-btn px-6 py-3 rounded-xl text-sm flex items-center justify-center gap-2 relative z-10 shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i> New Custom Booking
+            </button>
+          </div>
+
+          <!-- Highlighted Confirmed Booking Banner (Shown if any booking is Booking Confirmed) -->
+          <div id="dash-confirmed-banner" class="hidden glass-card p-5 border-[#2563EB]/50 bg-[#2563EB]/10 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 rounded-full bg-[#2563EB]/20 flex items-center justify-center shrink-0 animate-verified-pop">
+              <svg class="w-12 h-12 text-[#2563EB]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41L10.59 13.76l6.59-6.59L18.59 8.59l-8 8z"/></svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-lg font-bold text-white">आपकी बुकिंग कन्फर्म हो गई है!</h3>
+              <p class="text-sm text-blue-200" id="dash-confirmed-text">Booking has been verified and confirmed by NAV COMPLEX Admin.</p>
+            </div>
+            <button onclick="window.ncApp.navigate('my-bookings')" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition shrink-0">
+              View Booking
+            </button>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card p-5">
+              <p class="text-zinc-400 text-xs uppercase tracking-wider mb-1">Total Bookings</p>
+              <p id="stat-total" class="text-3xl font-extrabold text-white">0</p>
+            </div>
+            <div class="glass-card p-5 border-[#2563EB]/25">
+              <p class="text-blue-400 text-xs uppercase tracking-wider mb-1">Confirmed</p>
+              <p id="stat-confirmed" class="text-3xl font-extrabold text-[#2563EB]">0</p>
+            </div>
+            <div class="glass-card p-5 border-[#D4AF37]/25">
+              <p class="text-[#D4AF37] text-xs uppercase tracking-wider mb-1">In Progress</p>
+              <p id="stat-progress" class="text-3xl font-extrabold text-[#D4AF37]">0</p>
+            </div>
+            <div class="glass-card p-5 border-emerald-500/25">
+              <p class="text-emerald-400 text-xs uppercase tracking-wider mb-1">Completed</p>
+              <p id="stat-completed" class="text-3xl font-extrabold text-emerald-400">0</p>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white">Recent Booking Activity</h3>
+              <button onclick="window.ncApp.navigate('my-bookings')" class="text-xs text-[#D4AF37] hover:underline">View All</button>
+            </div>
+            <div id="dash-recent-list" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: 6-STEP CUSTOM BOOKING FORM -->
+        <section id="view-new-booking" class="app-view hidden animate-fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold gold-gradient-text">Create Custom Booking</h2>
+            <p class="text-zinc-400 text-sm">Complete all 6 steps to submit your custom print & design order.</p>
+          </div>
+
+          <!-- Stepper Bar -->
+          <div class="glass-card p-4 mb-6 overflow-x-auto">
+            <div class="flex items-center justify-between min-w-[560px] gap-2" id="booking-stepper">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+
+          <!-- Form Container -->
+          <div class="glass-card p-6 sm:p-8">
+            <!-- STEP 1: Customer Details -->
+            <div class="booking-step" data-step="1">
+              <h3 class="text-lg font-bold text-white mb-1">Step 1 – Customer Details</h3>
+              <p class="text-zinc-400 text-xs mb-5">Auto-filled from your verified account. Please verify your delivery address.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Customer Name *</label>
+                  <input id="bk-cust-name" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="Enter your full name" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Verified Mobile Number</label>
+                  <input id="bk-cust-mobile" type="text" readonly class="nc-input w-full px-4 py-3 text-sm font-mono text-[#D4AF37]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Email Address</label>
+                  <input id="bk-cust-email" type="email" class="nc-input w-full px-4 py-3 text-sm" placeholder="you@example.com" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Full Address *</label>
+                  <textarea id="bk-cust-address" rows="3" class="nc-input w-full px-4 py-3 text-sm" placeholder="House No., Street, Landmark, City, Pincode"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Product Details -->
+            <div class="booking-step hidden" data-step="2">
+              <div class="flex items-start justify-between gap-4 mb-5 flex-wrap">
+                <div>
+                  <h3 class="text-lg font-bold text-white mb-1">Step 2 – Product Details</h3>
+                  <p class="text-[#D4AF37] text-sm font-medium">What product would you like to customize?</p>
+                </div>
+                <button type="button" onclick="window.ncApp.addProductRow()" class="px-3.5 py-2 rounded-xl border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/10 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Add Another Product
+                </button>
+              </div>
+              <!-- Datalist suggestions (not restricted) -->
+              <datalist id="category-suggestions">
+                <option value="Custom T-Shirt"></option>
+                <option value="Visiting Cards"></option>
+                <option value="Flex / Banner"></option>
+                <option value="Photo Frame"></option>
+                <option value="Custom Mug"></option>
+                <option value="Wedding Card"></option>
+                <option value="Sticker / Label"></option>
+              </datalist>
+              <div id="products-list-container" class="space-y-4">
+                <!-- Dynamic Product Rows -->
+              </div>
+            </div>
+
+            <!-- STEP 3: Customization Details -->
+            <div class="booking-step hidden" data-step="3">
+              <h3 class="text-lg font-bold text-white mb-1">Step 3 – Customization Details</h3>
+              <p class="text-[#D4AF37] text-sm font-medium mb-5">आप अपने Product में क्या-क्या Customize करवाना चाहते हैं?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Customization Description *</label>
+                  <textarea id="bk-custom-desc" rows="3" class="nc-input w-full px-4 py-3 text-sm" placeholder="Describe the overall design, layout, and look you want..."></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Required Changes</label>
+                  <input id="bk-custom-changes" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="e.g., Remove background, add border" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Colour Preferences</label>
+                  <input id="bk-custom-colors" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="e.g., Black & Gold, Royal Blue" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Text or Name to Print</label>
+                  <input id="bk-custom-text" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="Exact text/name/tagline" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Special Instructions</label>
+                  <input id="bk-custom-special" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="Any urgent requirement or finish" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Additional Details</label>
+                  <textarea id="bk-custom-extra" rows="2" class="nc-input w-full px-4 py-3 text-sm" placeholder="Any other helpful notes for our team..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Designer Selection -->
+            <div class="booking-step hidden" data-step="4">
+              <h3 class="text-lg font-bold text-white mb-1">Step 4 – Designer Selection</h3>
+              <p class="text-[#D4AF37] text-sm font-medium mb-6">आप किसके द्वारा अपना Product Edit करवाना चाहते हैं?</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="designer-options-grid">
+                <button type="button" data-designer="NAV COMPLEX Designer द्वारा।" class="designer-card glass-card p-6 text-left border-2 transition hover:border-[#D4AF37]/60">
+                  <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4 text-[#D4AF37]">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-base mb-1">NAV COMPLEX Designer द्वारा।</h4>
+                  <p class="text-xs text-zinc-400">Our expert studio designers will craft a custom premium design for you.</p>
+                </button>
+                <button type="button" data-designer="अपना खुद का Design Upload करेंगे।" class="designer-card glass-card p-6 text-left border-2 transition hover:border-[#D4AF37]/60">
+                  <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4 text-[#D4AF37]">
+                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-base mb-1">अपना खुद का Design Upload करेंगे।</h4>
+                  <p class="text-xs text-zinc-400">Already have a print-ready file? Upload it in the next step.</p>
+                </button>
+                <button type="button" data-designer="अन्य Designer द्वारा।" class="designer-card glass-card p-6 text-left border-2 transition hover:border-[#D4AF37]/60">
+                  <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4 text-[#D4AF37]">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-base mb-1">अन्य Designer द्वारा।</h4>
+                  <p class="text-xs text-zinc-400">Work with an external designer and share references with us.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 5: Photo Upload -->
+            <div class="booking-step hidden" data-step="5">
+              <h3 class="text-lg font-bold text-white mb-1">Step 5 – Photo & Design Upload</h3>
+              <p class="text-zinc-400 text-xs mb-5">Upload multiple photos from your mobile gallery or files. You can replace or remove any image.</p>
+
+              <label class="block border-2 border-dashed border-[#D4AF37]/35 hover:border-[#D4AF37]/70 rounded-2xl p-8 text-center cursor-pointer transition bg-white/[0.02] mb-6">
+                <input id="bk-photo-input" type="file" accept="image/*" multiple class="hidden" />
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] mb-3">
+                  <i data-lucide="image-plus" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-semibold text-white">Tap to upload photos / custom designs</p>
+                <p class="text-xs text-zinc-400 mt-1">Supports JPG, PNG, WEBP (Multiple files allowed)</p>
+              </label>
+
+              <div id="bk-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-5"></div>
+
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">Separate Instructions for Photos / Designs</label>
+                <textarea id="bk-photo-instructions" rows="2" class="nc-input w-full px-4 py-3 text-sm" placeholder="e.g., Use photo #1 on front side and photo #2 on back..."></textarea>
+              </div>
+            </div>
+
+            <!-- STEP 6: Booking Review -->
+            <div class="booking-step hidden" data-step="6">
+              <h3 class="text-lg font-bold text-white mb-1">Step 6 – Booking Review</h3>
+              <p class="text-zinc-400 text-xs mb-5">Please review all details carefully before submitting your booking.</p>
+              <div id="booking-review-summary" class="space-y-4">
+                <!-- Dynamically filled -->
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-white/10">
+              <button type="button" id="bk-prev-btn" onclick="window.ncApp.prevStep()" class="px-5 py-3 rounded-xl border border-white/15 text-zinc-300 hover:bg-white/5 text-sm font-medium transition hidden">
+                ← Previous
+              </button>
+              <div class="flex-1"></div>
+              <button type="button" id="bk-next-btn" onclick="window.ncApp.nextStep()" class="gold-btn px-7 py-3 rounded-xl text-sm flex items-center gap-2">
+                <span>Next Step</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="bk-submit-btn" onclick="window.ncApp.submitBooking()" class="gold-btn px-7 py-3 rounded-xl text-sm hidden items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                <span>Submit Booking</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2B: BOOKING SUCCESS SCREEN -->
+        <section id="view-booking-success" class="app-view hidden animate-fade-in">
+          <div class="glass-card p-8 max-w-xl mx-auto text-center border-[#D4AF37]/40">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-5">
+              <i data-lucide="check-check" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">आपकी Booking सफलतापूर्वक Submit हो गई है!</h2>
+            <p class="text-zinc-400 text-sm mb-5">Your unique Booking ID and QR Code have been generated securely.</p>
+
+            <div class="inline-block px-5 py-2 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 mb-6">
+              <span class="text-xs text-zinc-400 mr-2">Booking ID:</span>
+              <span id="success-booking-id" class="font-mono font-bold text-[#D4AF37] text-base">NC-BK-2026-0000</span>
+            </div>
+
+            <div class="mb-6 flex justify-center">
+              <div id="success-qr-code" class="qr-wrapper"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="window.ncApp.downloadSuccessQR()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                <i data-lucide="download" class="w-4 h-4 text-[#D4AF37]"></i> Download QR
+              </button>
+              <button onclick="window.ncApp.shareSuccessQR()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                <i data-lucide="share-2" class="w-4 h-4 text-[#D4AF37]"></i> Share QR
+              </button>
+              <button onclick="window.ncApp.navigate('my-bookings')" class="gold-btn px-4 py-3 rounded-xl text-xs flex items-center justify-center gap-2">
+                <i data-lucide="eye" class="w-4 h-4"></i> View Bookings
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MY BOOKINGS & HISTORY -->
+        <section id="view-my-bookings" class="app-view hidden animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white" id="bookings-view-heading">My Bookings</h2>
+              <p class="text-zinc-400 text-sm">Real-time status synced with NAV COMPLEX Admin Studio.</p>
+            </div>
+            <button onclick="window.ncApp.navigate('new-booking')" class="gold-btn px-5 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4"></i> New Booking
+            </button>
+          </div>
+          <div id="bookings-list-container" class="space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- VIEW 4: LIVE ORDER TRACKING -->
+        <section id="view-tracking" class="app-view hidden animate-fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-white">Live Order Tracking</h2>
+            <p class="text-zinc-400 text-sm">Select any booking to inspect its live progress timeline.</p>
+          </div>
+          <div class="mb-6">
+            <select id="tracking-select" onchange="window.ncApp.renderTracking(this.value)" class="nc-input w-full sm:max-w-md px-4 py-3 text-sm bg-[#121212]">
+              <option value="">Select a Booking ID...</option>
+            </select>
+          </div>
+          <div id="tracking-timeline-card" class="glass-card p-6 sm:p-8">
+            <p class="text-zinc-400 text-sm text-center py-8">Select a booking to view live order tracking.</p>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MY QR CODES -->
+        <section id="view-qr-codes" class="app-view hidden animate-fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-white">My QR Codes</h2>
+            <p class="text-zinc-400 text-sm">Present these scannable QR codes at NAV COMPLEX Studio. Contains only your safe Booking ID.</p>
+          </div>
+          <div id="qr-codes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- VIEW 6: NOTIFICATIONS -->
+        <section id="view-notifications" class="app-view hidden animate-fade-in">
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white">Notifications</h2>
+              <p class="text-zinc-400 text-sm">Real-time updates about your account and orders.</p>
+            </div>
+            <button onclick="window.ncApp.markAllNotificationsRead()" class="px-4 py-2 rounded-xl border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold hover:bg-[#D4AF37]/10 transition">
+              Mark All Read
+            </button>
+          </div>
+          <div id="notifications-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- VIEW 7: PROFILE -->
+        <section id="view-profile" class="app-view hidden animate-fade-in">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl font-bold text-white mb-1">My Profile</h2>
+            <p class="text-zinc-400 text-sm mb-6">Manage your personal details and profile photo.</p>
+            <div class="glass-card p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div class="relative">
+                  <img id="profile-avatar-preview" src="https://placehold.co/160x160/1a1a1a/D4AF37?text=NC" alt="DP" class="w-24 h-24 rounded-2xl object-cover border-2 border-[#D4AF37]/60" />
+                  <label class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-[#D4AF37] text-black flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 transition">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+                <div class="text-center sm:text-left">
+                  <h3 id="profile-display-name" class="text-lg font-bold text-white">Customer</h3>
+                  <p class="text-xs text-[#D4AF37] font-mono" id="profile-display-id">NC-CUST-0000</p>
+                  <p class="text-xs text-zinc-400 mt-1">Verified Indian Mobile Number</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Customer Name</label>
+                  <input id="prof-name" type="text" class="nc-input w-full px-4 py-3 text-sm" placeholder="Your Full Name" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Customer ID (Auto)</label>
+                  <input id="prof-id" type="text" readonly class="nc-input w-full px-4 py-3 text-sm font-mono text-[#D4AF37]" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Verified Mobile (+91)</label>
+                  <input id="prof-mobile" type="text" readonly class="nc-input w-full px-4 py-3 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1.5">Email Address</label>
+                  <input id="prof-email" type="email" class="nc-input w-full px-4 py-3 text-sm" placeholder="you@example.com" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1.5">Full Address</label>
+                  <textarea id="prof-address" rows="3" class="nc-input w-full px-4 py-3 text-sm" placeholder="Complete delivery address"></textarea>
+                </div>
+              </div>
+
+              <button onclick="window.ncApp.saveProfile()" class="gold-btn px-7 py-3 rounded-xl text-sm flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Save Profile
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: HELP & SUPPORT -->
+        <section id="view-support" class="app-view hidden animate-fade-in">
+          <h2 class="text-2xl font-bold text-white mb-1">Help & Support</h2>
+          <p class="text-zinc-400 text-sm mb-6">Need assistance with your custom print order? We are here to help.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <a href="https://wa.me/919999999999" target="_blank" class="glass-card glass-card-hover p-6 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="message-circle" class="w-6 h-6"></i></div>
+              <div>
+                <h4 class="font-bold text-white text-sm">WhatsApp Support</h4>
+                <p class="text-xs text-zinc-400">Fastest response</p>
+              </div>
+            </a>
+            <a href="tel:+919999999999" class="glass-card glass-card-hover p-6 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center"><i data-lucide="phone" class="w-6 h-6"></i></div>
+              <div>
+                <h4 class="font-bold text-white text-sm">Call Studio</h4>
+                <p class="text-xs text-zinc-400">10 AM – 8 PM IST</p>
+              </div>
+            </a>
+            <a href="mailto:support@navcomplex.in" class="glass-card glass-card-hover p-6 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center"><i data-lucide="mail" class="w-6 h-6"></i></div>
+              <div>
+                <h4 class="font-bold text-white text-sm">Email Us</h4>
+                <p class="text-xs text-zinc-400">support@navcomplex.in</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="glass-card p-6 space-y-4">
+            <h3 class="font-bold text-white text-base">Frequently Asked Questions</h3>
+            <details class="border-b border-white/10 pb-3">
+              <summary class="cursor-pointer text-sm font-medium text-[#D4AF37]">How do I confirm my booking?</summary>
+              <p class="text-xs text-zinc-400 mt-2">After submitting your booking, the NAV COMPLEX Admin team reviews it and confirms your order. You will immediately see a large Blue Verified Tick in your dashboard.</p>
+            </details>
+            <details class="border-b border-white/10 pb-3">
+              <summary class="cursor-pointer text-sm font-medium text-[#D4AF37]">Can I enter my own custom product category?</summary>
+              <p class="text-xs text-zinc-400 mt-2">Yes! In Step 2 of the booking form, you can freely type any product name and custom category—you are never restricted to predefined options.</p>
+            </details>
+            <details>
+              <summary class="cursor-pointer text-sm font-medium text-[#D4AF37]">Is my data safe inside the QR Code?</summary>
+              <p class="text-xs text-zinc-400 mt-2">Yes. Every QR code contains ONLY your safe Booking ID identifier—never your phone number, address, or personal data.</p>
+            </details>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0c0c0c]/95 backdrop-blur-xl border-t border-[#D4AF37]/20 flex items-center justify-around px-2 py-2">
+      <button data-view="dashboard" class="mob-nav-link flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-medium">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Home</span>
+      </button>
+      <button data-view="my-bookings" class="mob-nav-link flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-medium">
+        <i data-lucide="package" class="w-5 h-5"></i><span>Bookings</span>
+      </button>
+      <button data-view="new-booking" class="mob-nav-link flex flex-col items-center -mt-5">
+        <div class="w-12 h-12 rounded-full gold-btn flex items-center justify-center shadow-lg shadow-[#D4AF37]/30">
+          <i data-lucide="plus" class="w-6 h-6"></i>
+        </div>
+        <span class="text-[10px] font-semibold text-[#D4AF37] mt-1">Book</span>
+      </button>
+      <button data-view="tracking" class="mob-nav-link flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-medium">
+        <i data-lucide="map-pin" class="w-5 h-5"></i><span>Track</span>
+      </button>
+      <button data-view="profile" class="mob-nav-link flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-medium">
+        <i data-lucide="user" class="w-5 h-5"></i><span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC (Firebase + OTP.dev Architecture) ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Environment & Firebase Setup
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'nav-complex-app';
+    let db = null, auth = null, firebaseUser = null;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined') {
+          const config = JSON.parse(__firebase_config);
+          const app = initializeApp(config);
+          db = getFirestore(app);
+          auth = getAuth(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            firebaseUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            firebaseUser = cred.user;
+          }
+        }
+      } catch (err) {
+        console.warn("Firebase preview fallback active:", err.message);
+      }
+    }
+
+    // Core Application State
+    const state = {
+      currentView: 'dashboard',
+      mobile: '',
+      fallbackOtp: null,
+      otpExpirySeconds: 300,
+      resendSeconds: 45,
+      attemptsLeft: 5,
+      expiryInterval: null,
+      resendInterval: null,
+      profile: {
+        customerId: 'NC-CUST-1001',
+        name: 'Valued Customer',
+        mobile: '',
+        email: '',
+        address: '',
+        avatar: 'https://placehold.co/160x160/1a1a1a/D4AF37?text=NC',
+      },
+      bookingStep: 1,
+      products: [{ name: '', category: '', qty: 1, desc: '' }],
+      selectedDesigner: 'NAV COMPLEX Designer द्वारा।',
+      uploadedPhotos: [],
+      bookings: [],
+      notifications: [],
+      lastSubmittedBookingId: null,
+    };
+
+    const STATUS_STEPS = [
+      'Booking Submitted',
+      'Waiting for Admin Confirmation',
+      'Booking Confirmed',
+      'Customization in Progress',
+      'Ready',
+      'Completed',
+    ];
+
+    // Helpers
+    function toast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+        error: 'border-red-500/40 bg-red-950/90 text-red-200',
+        info: 'border-[#D4AF37]/40 bg-[#141414]/95 text-[#f3dc8c]',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md animate-fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function genCustomerId(phone) {
+      return `NC-CUST-${phone.slice(-4)}`;
+    }
+
+    function genBookingId() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `NC-BK-2026-${rand}`;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function addNotification(title, message) {
+      const notif = {
+        id: 'notif-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title,
+        message,
+        time: new Date().toLocaleString('en-IN'),
+        read: false,
+      };
+      state.notifications.unshift(notif);
+      renderNotifications();
+    }
+
+    // ================= MODULE 1 & 2: OTP.DEV AUTH FLOW =================
+    async function handleSendOtp() {
+      const input = document.getElementById('login-phone-input').value.replace(/\D/g, '');
+      const errEl = document.getElementById('phone-error');
+      errEl.classList.add('hidden');
+      if (input.length !== 10 || !/^[6-9]\d{9}$/.test(input)) {
+        errEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.mobile = input;
+      const btn = document.getElementById('send-otp-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Sending OTP...</span>';
+
+      try {
+        // Real OTP.dev backend integration endpoint
+        const res = await fetch('/api/otp/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: `+91${input}` }),
+        });
+        if (!res.ok) throw new Error('Backend endpoint unavailable');
+        state.fallbackOtp = null;
+        document.getElementById('fallback-otp-hint').classList.add('hidden');
+        toast('OTP sent successfully via OTP.dev!', 'success');
+      } catch (e) {
+        // Transparent preview fallback when no Node/backend server is running
+        const code = String(Math.floor(1000 + Math.random() * 9000));
+        state.fallbackOtp = code;
+        document.getElementById('fallback-otp-code').textContent = code;
+        document.getElementById('fallback-otp-hint').classList.remove('hidden');
+        toast(`Preview mode: Backend not reachable. Use OTP ${code}`, 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Send OTP</span><i data-lucide="send" class="w-4 h-4"></i>';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('auth-step-phone').classList.add('hidden');
+      document.getElementById('auth-step-otp').classList.remove('hidden');
+      document.getElementById('otp-sent-number').textContent = `+91 ${input}`;
+      startOtpTimers();
+      const firstInput = document.querySelector('.otp-digit[data-idx="0"]');
+      if (firstInput) firstInput.focus();
+    }
+
+    function startOtpTimers() {
+      clearInterval(state.expiryInterval);
+      clearInterval(state.resendInterval);
+      state.otpExpirySeconds = 300;
+      state.resendSeconds = 45;
+      state.attemptsLeft = 5;
+      document.getElementById('otp-attempts-left').textContent = state.attemptsLeft;
+      document.getElementById('otp-expiry-timer').textContent = formatTime(state.otpExpirySeconds);
+
+      const resendBtn = document.getElementById('resend-otp-btn');
+      resendBtn.disabled = true;
+      document.getElementById('resend-countdown').textContent = state.resendSeconds;
+
+      state.expiryInterval = setInterval(() => {
+        state.otpExpirySeconds--;
+        document.getElementById('otp-expiry-timer').textContent = formatTime(Math.max(0, state.otpExpirySeconds));
+        if (state.otpExpirySeconds <= 0) {
+          clearInterval(state.expiryInterval);
+          document.getElementById('otp-error').textContent = 'OTP expired. Please resend a new OTP.';
+          document.getElementById('otp-error').classList.remove('hidden');
+        }
+      }, 1000);
+
+      state.resendInterval = setInterval(() => {
+        state.resendSeconds--;
+        document.getElementById('resend-countdown').textContent = state.resendSeconds;
+        if (state.resendSeconds <= 0) {
+          clearInterval(state.resendInterval);
+          resendBtn.disabled = false;
+          resendBtn.textContent = 'Resend OTP';
+        }
+      }, 1000);
+    }
+
+    async function handleResendOtp() {
+      await handleSendOtp();
+    }
+
+    function resetToPhoneStep() {
+      clearInterval(state.expiryInterval);
+      clearInterval(state.resendInterval);
+      document.getElementById('auth-step-otp').classList.add('hidden');
+      document.getElementById('auth-step-phone').classList.remove('hidden');
+      document.querySelectorAll('.otp-digit').forEach(i => i.value = '');
+    }
+
+    async function handleVerifyOtp() {
+      const code = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+      const errEl = document.getElementById('otp-error');
+      errEl.classList.add('hidden');
+
+      if (code.length !== 4) {
+        errEl.textContent = 'Please enter the 4-digit OTP.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (state.otpExpirySeconds <= 0) {
+        errEl.textContent = 'OTP has expired. Please request a new one.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (state.attemptsLeft <= 0) {
+        errEl.textContent = 'Maximum 5 verification attempts reached. Please resend OTP.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      let verified = false;
+      try {
+        const res = await fetch('/api/otp/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: `+91${state.mobile}`, otp: code }),
+        });
+        if (res.ok) verified = true;
+        else throw new Error('Backend verify failed');
+      } catch (e) {
+        if (state.fallbackOtp && code === state.fallbackOtp) {
+          verified = true;
+        }
+      }
+
+      if (!verified) {
+        state.attemptsLeft--;
+        document.getElementById('otp-attempts-left').textContent = state.attemptsLeft;
+        errEl.textContent = `Invalid OTP. ${state.attemptsLeft} attempts remaining.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      clearInterval(state.expiryInterval);
+      clearInterval(state.resendInterval);
+
+      // Initialize Customer Profile
+      state.profile.mobile = `+91 ${state.mobile}`;
+      state.profile.customerId = genCustomerId(state.mobile);
+      await loadOrCreateCustomerInFirestore();
+
+      addNotification('Account Verified', 'आपका मोबाइल नंबर सफलतापूर्वक Verify हो गया है। NAV COMPLEX में आपका स्वागत है!');
+
+      // Show Full-screen Large Blue Verified Tick Modal
+      const modal = document.getElementById('verified-account-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVerifiedModal() {
+      const modal = document.getElementById('verified-account-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      syncProfileUI();
+      navigate('dashboard');
+    }
+
+    async function loadOrCreateCustomerInFirestore() {
+      if (!db || !firebaseUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profile', 'info');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          state.profile = { ...state.profile, ...snap.data() };
+        } else {
+          await setDoc(ref, state.profile);
+        }
+
+        // Listen for real-time booking updates from Admin Website
+        const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+        onSnapshot(bookingsCol, (snapshot) => {
+          const all = [];
+          snapshot.forEach(d => {
+            const data = d.data();
+            if (data.customerMobile === state.profile.mobile || data.ownerUid === firebaseUser.uid) {
+              all.push({ docId: d.id, ...data });
+            }
+          });
+          all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.bookings = all;
+          renderDashboard();
+          renderBookingsList();
+          renderQRCodesGrid();
+          populateTrackingSelect();
+        }, (err) => console.warn('Bookings listener error:', err));
+      } catch (err) {
+        console.warn('Firestore profile sync skipped:', err.message);
+      }
+    }
+
+    // ================= NAVIGATION =================
+    function navigate(view) {
+      state.currentView = view;
+      document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.remove('hidden');
+
+      const titles = {
+        dashboard: 'Dashboard',
+        'new-booking': 'New Custom Booking',
+        'my-bookings': 'My Bookings',
+        history: 'Booking History',
+        tracking: 'Live Order Tracking',
+        'qr-codes': 'My QR Codes',
+        notifications: 'Notifications',
+        profile: 'My Profile',
+        support: 'Help & Support',
+        'booking-success': 'Booking Submitted',
+      };
+      document.getElementById('page-title').textContent = titles[view] || 'NAV COMPLEX';
+
+      // Active states
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.className = `nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+          active ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30' : 'text-zinc-400 hover:bg-white/5 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.mob-nav-link').forEach(btn => {
+        if (btn.dataset.view === 'new-booking') return;
+        const active = btn.dataset.view === view;
+        btn.className = `mob-nav-link flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-medium ${active ? 'text-[#D4AF37]' : 'text-zinc-400'}`;
+      });
+
+      if (view === 'history') {
+        document.getElementById('view-my-bookings').classList.remove('hidden');
+        document.getElementById('bookings-view-heading').textContent = 'Booking History';
+        renderBookingsList(true);
+      } else if (view === 'my-bookings') {
+        document.getElementById('bookings-view-heading').textContent = 'My Bookings';
+        renderBookingsList(false);
+      } else if (view === 'new-booking') {
+        initBookingForm();
+      } else if (view === 'dashboard') {
+        renderDashboard();
+      } else if (view === 'qr-codes') {
+        renderQRCodesGrid();
+      } else if (view === 'tracking') {
+        populateTrackingSelect();
+      } else if (view === 'notifications') {
+        renderNotifications();
+      }
+
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= PROFILE =================
+    function syncProfileUI() {
+      document.getElementById('header-avatar').src = state.profile.avatar;
+      document.getElementById('header-name').textContent = state.profile.name;
+      document.getElementById('dash-avatar').src = state.profile.avatar;
+      document.getElementById('dash-customer-name').textContent = state.profile.name;
+      document.getElementById('dash-customer-id').textContent = state.profile.customerId;
+      document.getElementById('dash-mobile').textContent = state.profile.mobile;
+
+      document.getElementById('profile-avatar-preview').src = state.profile.avatar;
+      document.getElementById('profile-display-name').textContent = state.profile.name;
+      document.getElementById('profile-display-id').textContent = state.profile.customerId;
+      document.getElementById('prof-name').value = state.profile.name;
+      document.getElementById('prof-id').value = state.profile.customerId;
+      document.getElementById('prof-mobile').value = state.profile.mobile;
+      document.getElementById('prof-email').value = state.profile.email;
+      document.getElementById('prof-address').value = state.profile.address;
+    }
+
+    async function saveProfile() {
+      state.profile.name = document.getElementById('prof-name').value.trim() || 'Valued Customer';
+      state.profile.email = document.getElementById('prof-email').value.trim();
+      state.profile.address = document.getElementById('prof-address').value.trim();
+      syncProfileUI();
+
+      if (db && firebaseUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profile', 'info'), state.profile);
+        } catch (e) { console.warn(e); }
+      }
+      toast('Profile saved successfully!', 'success');
+    }
+
+    // ================= DASHBOARD =================
+    function renderDashboard() {
+      const total = state.bookings.length;
+      const confirmed = state.bookings.filter(b => b.status === 'Booking Confirmed').length;
+      const progress = state.bookings.filter(b => b.status === 'Customization in Progress' || b.status === 'Ready').length;
+      const completed = state.bookings.filter(b => b.status === 'Completed').length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-confirmed').textContent = confirmed;
+      document.getElementById('stat-progress').textContent = progress;
+      document.getElementById('stat-completed').textContent = completed;
+
+      const confirmedBooking = state.bookings.find(b => b.status === 'Booking Confirmed');
+      const banner = document.getElementById('dash-confirmed-banner');
+      if (confirmedBooking) {
+        banner.classList.remove('hidden');
+        document.getElementById('dash-confirmed-text').textContent = `Booking ${confirmedBooking.bookingId} has been confirmed by NAV COMPLEX Admin.`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const list = document.getElementById('dash-recent-list');
+      if (state.bookings.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-zinc-500 text-sm">No bookings yet. Click <strong>New Custom Booking</strong> to place your first order!</div>`;
+        return;
+      }
+      list.innerHTML = state.bookings.slice(0, 4).map(b => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+          <div class="min-w-0">
+            <p class="font-mono text-xs font-bold text-[#D4AF37]">${b.bookingId}</p>
+            <p class="text-sm text-white truncate">${b.products?.[0]?.name || 'Custom Product'}</p>
+            <p class="text-[11px] text-zinc-500">${b.date}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${statusBadgeClass(b.status)}">${b.status}</span>
+        </div>
+      `).join('');
+    }
+
+    function statusBadgeClass(status) {
+      if (status === 'Booking Confirmed') return 'bg-[#2563EB]/20 text-blue-400 border border-[#2563EB]/40';
+      if (status === 'Completed') return 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+      if (status === 'Rejected') return 'bg-red-500/20 text-red-400 border border-red-500/40';
+      return 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30';
+    }
+
+    // ================= 6-STEP BOOKING FORM =================
+    function initBookingForm() {
+      document.getElementById('bk-cust-name').value = state.profile.name;
+      document.getElementById('bk-cust-mobile').value = state.profile.mobile;
+      document.getElementById('bk-cust-email').value = state.profile.email;
+      document.getElementById('bk-cust-address').value = state.profile.address;
+      renderProductsRows();
+      updateDesignerSelectionUI();
+      showStep(state.bookingStep);
+    }
+
+    function renderStepper() {
+      const labels = ['Customer', 'Products', 'Customize', 'Designer', 'Photos', 'Review'];
+      document.getElementById('booking-stepper').innerHTML = labels.map((l, idx) => {
+        const num = idx + 1;
+        const active = num === state.bookingStep;
+        const done = num < state.bookingStep;
+        return `
+          <div class="flex items-center gap-2 ${num < 6 ? 'flex-1' : ''}">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+              done ? 'bg-emerald-500 text-black' : active ? 'bg-[#D4AF37] text-black' : 'bg-white/10 text-zinc-400'
+            }">${done ? '✓' : num}</div>
+            <span class="text-xs font-medium ${active ? 'text-[#D4AF37]' : 'text-zinc-400'}">${l}</span>
+            ${num < 6 ? '<div class="flex-1 h-px bg-white/10 mx-1"></div>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showStep(step) {
+      state.bookingStep = step;
+      document.querySelectorAll('.booking-step').forEach(el => {
+        el.classList.toggle('hidden', Number(el.dataset.step) !== step);
+      });
+      document.getElementById('bk-prev-btn').classList.toggle('hidden', step === 1);
+      document.getElementById('bk-next-btn').classList.toggle('hidden', step === 6);
+      const submitBtn = document.getElementById('bk-submit-btn');
+      submitBtn.classList.toggle('hidden', step !== 6);
+      submitBtn.classList.toggle('flex', step === 6);
+      renderStepper();
+      if (step === 6) renderReviewSummary();
+    }
+
+    function prevStep() { if (state.bookingStep > 1) showStep(state.bookingStep - 1); }
+
+    function nextStep() {
+      if (state.bookingStep === 1) {
+        if (!document.getElementById('bk-cust-name').value.trim()) {
+          return toast('Please enter your name.', 'error');
+        }
+        if (!document.getElementById('bk-cust-address').value.trim()) {
+          return toast('Please enter your delivery address.', 'error');
+        }
+      }
+      if (state.bookingStep === 2) {
+        if (!state.products[0]?.name.trim()) {
+          return toast('Please enter at least one product name.', 'error');
+        }
+      }
+      if (state.bookingStep < 6) showStep(state.bookingStep + 1);
+    }
+
+    function addProductRow() {
+      state.products.push({ name: '', category: '', qty: 1, desc: '' });
+      renderProductsRows();
+    }
+
+    function removeProductRow(idx) {
+      if (state.products.length <= 1) return;
+      state.products.splice(idx, 1);
+      renderProductsRows();
+    }
+
+    function updateProductField(idx, field, val) {
+      state.products[idx][field] = val;
+    }
+
+    function renderProductsRows() {
+      const container = document.getElementById('products-list-container');
+      container.innerHTML = state.products.map((p, i) => `
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#D4AF37]">Product #${i + 1}</span>
+            ${state.products.length > 1 ? `<button type="button" onclick="window.ncApp.removeProductRow(${i})" class="text-xs text-red-400 hover:underline">Remove</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" value="${p.name}" oninput="window.ncApp.updateProductField(${i}, 'name', this.value)" class="nc-input px-3.5 py-2.5 text-sm" placeholder="Product Name *" />
+            <input type="text" list="category-suggestions" value="${p.category}" oninput="window.ncApp.updateProductField(${i}, 'category', this.value)" class="nc-input px-3.5 py-2.5 text-sm" placeholder="Custom Category (type any)" />
+            <input type="number" min="1" value="${p.qty}" oninput="window.ncApp.updateProductField(${i}, 'qty', this.value)" class="nc-input px-3.5 py-2.5 text-sm" placeholder="Qty" />
+          </div>
+          <input type="text" value="${p.desc}" oninput="window.ncApp.updateProductField(${i}, 'desc', this.value)" class="nc-input w-full px-3.5 py-2.5 text-sm" placeholder="Product description, size, material..." />
+        </div>
+      `).join('');
+    }
+
+    function updateDesignerSelectionUI() {
+      document.querySelectorAll('.designer-card').forEach(card => {
+        const selected = card.dataset.designer === state.selectedDesigner;
+        card.classList.toggle('border-[#D4AF37]', selected);
+        card.classList.toggle('bg-[#D4AF37]/10', selected);
+        card.classList.toggle('border-white/10', !selected);
+      });
+    }
+
+    function renderPhotosGrid() {
+      const grid = document.getElementById('bk-photo-grid');
+      grid.innerHTML = state.uploadedPhotos.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-[#D4AF37]/30 aspect-square group">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2">
+            <button type="button" onclick="window.ncApp.removePhoto(${idx})" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-semibold">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removePhoto(idx) {
+      state.uploadedPhotos.splice(idx, 1);
+      renderPhotosGrid();
+    }
+
+    function renderReviewSummary() {
+      const el = document.getElementById('booking-review-summary');
+      el.innerHTML = `
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <h4 class="text-xs uppercase text-[#D4AF37] font-bold mb-2">Customer Details</h4>
+          <p class="text-sm text-white font-semibold">${document.getElementById('bk-cust-name').value}</p>
+          <p class="text-xs text-zinc-400">${document.getElementById('bk-cust-mobile').value} | ${document.getElementById('bk-cust-email').value || 'No Email'}</p>
+          <p class="text-xs text-zinc-300 mt-1">${document.getElementById('bk-cust-address').value}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <h4 class="text-xs uppercase text-[#D4AF37] font-bold mb-2">Products (${state.products.length})</h4>
+          ${state.products.map(p => `<p class="text-xs text-zinc-200 mb-1">• <strong>${p.name}</strong> (${p.category || 'Custom'}) × ${p.qty}</p>`).join('')}
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <h4 class="text-xs uppercase text-[#D4AF37] font-bold mb-2">Customization & Designer</h4>
+          <p class="text-xs text-zinc-200"><strong>Designer:</strong> ${state.selectedDesigner}</p>
+          <p class="text-xs text-zinc-300 mt-1"><strong>Description:</strong> ${document.getElementById('bk-custom-desc').value || '—'}</p>
+          <p class="text-xs text-zinc-300 mt-1"><strong>Photos Uploaded:</strong> ${state.uploadedPhotos.length}</p>
+        </div>
+      `;
+    }
+
+    async function submitBooking() {
+      const bookingId = genBookingId();
+      const now = new Date();
+      const booking = {
+        bookingId,
+        customerId: state.profile.customerId,
+        customerName: document.getElementById('bk-cust-name').value.trim(),
+        customerMobile: state.profile.mobile,
+        customerEmail: document.getElementById('bk-cust-email').value.trim(),
+        customerAddress: document.getElementById('bk-cust-address').value.trim(),
+        ownerUid: firebaseUser?.uid || 'local-session',
+        products: JSON.parse(JSON.stringify(state.products)),
+        customization: {
+          description: document.getElementById('bk-custom-desc').value.trim(),
+          changes: document.getElementById('bk-custom-changes').value.trim(),
+          colors: document.getElementById('bk-custom-colors').value.trim(),
+          text: document.getElementById('bk-custom-text').value.trim(),
+          special: document.getElementById('bk-custom-special').value.trim(),
+          extra: document.getElementById('bk-custom-extra').value.trim(),
+        },
+        designer: state.selectedDesigner,
+        photoInstructions: document.getElementById('bk-photo-instructions').value.trim(),
+        photoCount: state.uploadedPhotos.length,
+        status: 'Waiting for Admin Confirmation',
+        date: now.toLocaleString('en-IN'),
+        createdAt: Date.now(),
+        timeline: [
+          { status: 'Booking Submitted', time: now.toLocaleString('en-IN') },
+          { status: 'Waiting for Admin Confirmation', time: now.toLocaleString('en-IN') },
+        ],
+      };
+
+      state.bookings.unshift(booking);
+      state.lastSubmittedBookingId = bookingId;
+
+      if (db && firebaseUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'bookings'), booking);
+        } catch (err) {
+          console.warn('Saved locally (Firestore unavailable):', err.message);
+        }
+      }
+
+      addNotification('Booking Submitted', `आपकी Booking ${bookingId} सफलतापूर्वक Submit हो गई है!`);
+
+      // Show Success Screen + Scannable QR Code (ONLY safe Booking ID inside QR)
+      document.getElementById('success-booking-id').textContent = bookingId;
+      const qrEl = document.getElementById('success-qr-code');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, { text: bookingId, width: 180, height: 180, colorDark: '#090909', colorLight: '#ffffff' });
+
+      // Reset form draft
+      state.bookingStep = 1;
+      state.products = [{ name: '', category: '', qty: 1, desc: '' }];
+      state.uploadedPhotos = [];
+      renderPhotosGrid();
+      navigate('booking-success');
+    }
+
+    function downloadSuccessQR() {
+      const canvas = document.querySelector('#success-qr-code canvas');
+      if (!canvas) return toast('QR Code not ready', 'error');
+      const link = document.createElement('a');
+      link.download = `${state.lastSubmittedBookingId || 'NAV-COMPLEX-QR'}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function shareSuccessQR() {
+      const text = `NAV COMPLEX Booking ID: ${state.lastSubmittedBookingId}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'NAV COMPLEX Booking', text }); } catch {}
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('Booking ID copied to clipboard!', 'success');
+      }
+    }
+
+    // ================= BOOKINGS, TRACKING & QR GRIDS =================
+    function renderBookingsList(onlyHistory = false) {
+      const list = document.getElementById('bookings-list-container');
+      const data = onlyHistory ? state.bookings.filter(b => b.status === 'Completed' || b.status === 'Rejected') : state.bookings;
+      if (data.length === 0) {
+        list.innerHTML = `<div class="glass-card p-10 text-center text-zinc-400 text-sm">No bookings found in this section yet.</div>`;
+        return;
+      }
+      list.innerHTML = data.map(b => `
+        <div class="glass-card p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="font-mono text-sm font-bold text-[#D4AF37]">${b.bookingId}</p>
+              <p class="text-xs text-zinc-400">${b.date}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusBadgeClass(b.status)}">${b.status}</span>
+          </div>
+
+          ${b.status === 'Booking Confirmed' ? `
+            <div class="p-4 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/40 flex items-center gap-3">
+              <svg class="w-10 h-10 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41L10.59 13.76l6.59-6.59L18.59 8.59l-8 8z"/></svg>
+              <div>
+                <p class="font-bold text-white text-sm">आपकी बुकिंग कन्फर्म हो गई है!</p>
+                <p class="text-xs text-blue-200">Verified by NAV COMPLEX Admin.</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="text-xs text-zinc-300 space-y-1">
+            <p><strong>Products:</strong> ${(b.products || []).map(p => `${p.name} (×${p.qty})`).join(', ')}</p>
+            <p><strong>Designer:</strong> ${b.designer}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button onclick="window.ncApp.viewBookingInTracking('${b.bookingId}')" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white transition">Track Order</button>
+            <button onclick="window.ncApp.navigate('qr-codes')" class="px-3.5 py-2 rounded-lg bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-xs text-[#D4AF37] transition">View QR Code</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewBookingInTracking(bookingId) {
+      navigate('tracking');
+      document.getElementById('tracking-select').value = bookingId;
+      renderTracking(bookingId);
+    }
+
+    function populateTrackingSelect() {
+      const sel = document.getElementById('tracking-select');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">Select a Booking ID...</option>` +
+        state.bookings.map(b => `<option value="${b.bookingId}">${b.bookingId} — ${b.status}</option>`).join('');
+      if (prev) sel.value = prev;
+      else if (state.bookings[0]) {
+        sel.value = state.bookings[0].bookingId;
+        renderTracking(state.bookings[0].bookingId);
+      }
+    }
+
+    function renderTracking(bookingId) {
+      const card = document.getElementById('tracking-timeline-card');
+      const b = state.bookings.find(x => x.bookingId === bookingId);
+      if (!b) {
+        card.innerHTML = `<p class="text-zinc-400 text-sm text-center py-8">Select a booking to view live order tracking.</p>`;
+        return;
+      }
+      const currentIdx = STATUS_STEPS.indexOf(b.status);
+      card.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-white/10">
+          <div>
+            <p class="font-mono text-lg font-bold text-[#D4AF37]">${b.bookingId}</p>
+            <p class="text-xs text-zinc-400">Placed on ${b.date}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusBadgeClass(b.status)}">${b.status}</span>
+        </div>
+        <div class="space-y-5 relative pl-6 border-l-2 border-white/10">
+          ${STATUS_STEPS.map((step, idx) => {
+            const done = idx <= currentIdx;
+            const entry = (b.timeline || []).find(t => t.status === step);
+            return `
+              <div class="relative">
+                <div class="absolute -left-[31px] w-4 h-4 rounded-full border-2 ${
+                  done ? 'bg-[#D4AF37] border-[#D4AF37]' : 'bg-[#090909] border-zinc-600'
+                }"></div>
+                <p class="text-sm font-semibold ${done ? 'text-white' : 'text-zinc-500'}">${step}</p>
+                <p class="text-xs text-zinc-500">${entry ? entry.time : (done ? b.date : 'Pending')}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderQRCodesGrid() {
+      const grid = document.getElementById('qr-codes-grid');
+      if (state.bookings.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card p-10 text-center text-zinc-400 text-sm">No QR codes yet. Create a booking to generate your unique QR code.</div>`;
+        return;
+      }
+      grid.innerHTML = state.bookings.map(b => `
+        <div class="glass-card p-5 text-center space-y-3">
+          <p class="font-mono text-sm font-bold text-[#D4AF37]">${b.bookingId}</p>
+          <div id="qr-card-${b.bookingId}" class="qr-wrapper mx-auto"></div>
+          <p class="text-xs text-zinc-400">${b.status}</p>
+        </div>
+      `).join('');
+      state.bookings.forEach(b => {
+        const el = document.getElementById(`qr-card-${b.bookingId}`);
+        if (el) new QRCode(el, { text: b.bookingId, width: 130, height: 130, colorDark: '#090909', colorLight: '#ffffff' });
+      });
+    }
+
+    // ================= NOTIFICATIONS =================
+    function renderNotifications() {
+      const unread = state.notifications.filter(n => !n.read).length;
+      document.querySelectorAll('.notif-badge').forEach(b => {
+        b.textContent = unread;
+        b.classList.toggle('hidden', unread === 0);
+      });
+      const list = document.getElementById('notifications-list');
+      if (state.notifications.length === 0) {
+        list.innerHTML = `<div class="glass-card p-8 text-center text-zinc-500 text-sm">No notifications yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <div class="glass-card p-4 flex items-start gap-3 ${n.read ? 'opacity-60' : 'border-[#D4AF37]/40'}">
+          <div class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.read ? 'bg-zinc-600' : 'bg-[#D4AF37]'}"></div>
+          <div class="flex-1">
+            <h4 class="text-sm font-bold text-white">${n.title}</h4>
+            <p class="text-xs text-zinc-300 mt-0.5">${n.message}</p>
+            <p class="text-[10px] text-zinc-500 mt-1">${n.time}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => n.read = true);
+      renderNotifications();
+      toast('All notifications marked as read.', 'success');
+    }
+
+    function handleLogout() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      resetToPhoneStep();
+      toast('Logged out securely.', 'info');
+    }
+
+    // Expose API for inline handlers
+    window.ncApp = {
+      handleSendOtp,
+      handleVerifyOtp,
+      handleResendOtp,
+      resetToPhoneStep,
+      closeVerifiedModal,
+      navigate,
+      saveProfile,
+      prevStep,
+      nextStep,
+      addProductRow,
+      removeProductRow,
+      updateProductField,
+      removePhoto,
+      submitBooking,
+      downloadSuccessQR,
+      shareSuccessQR,
+      viewBookingInTracking,
+      renderTracking,
+      markAllNotificationsRead,
+      handleLogout,
+    };
+
+    // Event Listeners on DOM Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebase();
+      if (window.lucide) lucide.createIcons();
+
+      // Sidebar & mobile nav clicks
+      document.querySelectorAll('.nav-link, .mob-nav-link').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.view));
+      });
+
+      // OTP auto-focus inputs
+      const digits = document.querySelectorAll('.otp-digit');
+      digits.forEach((input, idx) => {
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/\D/g, '').slice(0, 1);
+          if (input.value && idx < digits.length - 1) digits[idx + 1].focus();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) digits[idx - 1].focus();
+        });
+      });
+
+      // Designer cards
+      document.querySelectorAll('.designer-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedDesigner = card.dataset.designer;
+          updateDesignerSelectionUI();
+        });
+      });
+
+      // Multiple photo upload preview
+      document.getElementById('bk-photo-input').addEventListener('change', (e) => {
+        Array.from(e.target.files).forEach(file => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            state.uploadedPhotos.push(ev.target.result);
+            renderPhotosGrid();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Profile DP upload
+      document.getElementById('profile-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.profile.avatar = ev.target.result;
+          syncProfileUI();
+          toast('Profile photo updated! Click Save Profile to store.', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>

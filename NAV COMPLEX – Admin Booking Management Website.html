@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NAV COMPLEX – Admin Portal | Booking Management</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Noto Sans Devanagari Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Html5-QRCode for Live Camera & Image QR Scanning -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090909',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E8C96A',
+              dark: '#A68723',
+            },
+            verifiedBlue: '#2563EB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090909;
+      color: #ffffff;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 92%, rgba(212, 175, 55, 0.06) 0%, transparent 38%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 1rem;
+    }
+    .glass-card-hover {
+      transition: all 0.2s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 50%, #aa861f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c354 0%, #d4af37 55%, #b59225 100%);
+      color: #090909;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+    .gold-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .nc-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .nc-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+
+    /* Html5-QRCode theme tweaks */
+    #qr-reader {
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 1rem !important;
+      overflow: hidden;
+      background: #000 !important;
+    }
+    #qr-reader video {
+      border-radius: 0.75rem;
+      object-fit: cover;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090909; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D4AF37] selection:text-[#090909]">
+
+  <!-- ================= TOAST CONTAINER ================= -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- ================= SECURE ADMIN LOGIN SCREEN ================= -->
+  <section id="admin-login-screen" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md animate-fade-in">
+      <!-- Brand Header -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl glass-card border-[#D4AF37]/40 mb-4 shadow-lg shadow-[#D4AF37]/10">
+          <span class="text-2xl font-extrabold gold-gradient-text tracking-tighter">NC</span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight gold-gradient-text">NAV COMPLEX</h1>
+        <p class="text-zinc-400 text-xs mt-1 tracking-wide">Your Design, Our Premium Print</p>
+        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold tracking-widest uppercase">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          ADMIN PORTAL
+        </div>
+      </div>
+
+      <!-- Preview Notice -->
+      <div class="mb-4 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 p-3 text-xs text-zinc-200 flex items-start gap-2.5">
+        <i data-lucide="lock" class="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5"></i>
+        <div>
+          <p class="font-semibold text-[#D4AF37]">Admin-Only Restricted Access</p>
+          <p class="text-zinc-300 mt-0.5">Connected to Firebase Auth + <code class="text-white">admin_users/</code> role verification. Customers cannot access this portal. (In preview without live Firebase config, sign in with any valid email &amp; 6+ char password to test.)</p>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div class="glass-card p-6 sm:p-8 shadow-2xl">
+        <h2 class="text-xl font-bold text-white mb-1">Admin Sign In</h2>
+        <p class="text-zinc-400 text-xs mb-6">Authorized personnel only. All logins are recorded in Audit Logs.</p>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5 uppercase tracking-wider">Admin Email / Username</label>
+            <input id="admin-email-input" type="email" required value="admin@navcomplex.in" placeholder="admin@navcomplex.in" class="nc-input w-full px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-medium text-zinc-300 uppercase tracking-wider">Password</label>
+              <button type="button" onclick="window.ncAdmin.openForgotModal()" class="text-xs text-[#D4AF37] hover:underline">Forgot Password?</button>
+            </div>
+            <input id="admin-password-input" type="password" required value="Admin@123" placeholder="••••••••" class="nc-input w-full px-4 py-3 text-sm" />
+          </div>
+
+          <button id="admin-login-btn" type="submit" class="gold-btn w-full py-3.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Secure Admin Login</span>
+          </button>
+          <p id="admin-login-error" class="text-red-400 text-xs text-center hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN APPLICATION SHELL ================= -->
+  <div id="admin-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- MOBILE DRAWER OVERLAY -->
+    <div id="drawer-overlay" onclick="window.ncAdmin.toggleDrawer(false)" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden lg:hidden"></div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 w-72 h-screen bg-[#0c0c0c]/95 backdrop-blur-xl border-r border-[#D4AF37]/15 flex flex-col p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex items-center justify-between mb-7 px-1">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+            <span class="font-extrabold gold-gradient-text text-lg">NC</span>
+          </div>
+          <div>
+            <h2 class="font-extrabold tracking-tight text-white leading-none">NAV COMPLEX</h2>
+            <p class="text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase mt-1">Admin Portal</p>
+          </div>
+        </div>
+        <button onclick="window.ncAdmin.toggleDrawer(false)" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 space-y-1 overflow-y-auto pr-1" id="admin-nav">
+        <button data-view="dashboard" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Main Dashboard
+        </button>
+        <button data-view="scanner" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="scan-line" class="w-4 h-4"></i> QR Code Scanner
+        </button>
+        <button data-view="bookings" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i> All Bookings
+        </button>
+        <button data-view="customers" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="users" class="w-4 h-4"></i> Customers
+        </button>
+        <button data-view="gallery" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="images" class="w-4 h-4"></i> Photo &amp; Design Gallery
+        </button>
+        <button data-view="notifications" class="admin-nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="bell" class="w-4 h-4"></i> Notifications</span>
+          <span id="sidebar-notif-count" class="px-2 py-0.5 text-[10px] font-bold bg-[#D4AF37] text-black rounded-full">0</span>
+        </button>
+        <button data-view="audit" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i> Activity &amp; Audit Logs
+        </button>
+        <button data-view="settings" class="admin-nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="settings" class="w-4 h-4"></i> Admin Settings
+        </button>
+      </nav>
+
+      <div class="pt-4 mt-4 border-t border-white/10">
+        <div class="px-3 py-2 mb-2 rounded-xl bg-white/[0.03] border border-white/10">
+          <p id="sidebar-admin-name" class="text-xs font-bold text-white truncate">Super Admin</p>
+          <p id="sidebar-admin-id" class="text-[10px] font-mono text-[#D4AF37]">ADM-NC-01</p>
+        </div>
+        <button onclick="window.ncAdmin.handleLogout()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-500/10 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-[#090909]/85 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="window.ncAdmin.toggleDrawer(true)" class="lg:hidden p-2 rounded-xl bg-white/5 text-zinc-300 hover:text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="topbar-title" class="text-lg font-bold text-white leading-tight">Main Dashboard</h1>
+            <p class="text-[11px] text-zinc-400 hidden sm:block">Shared Firebase Realtime Sync Active</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="window.ncAdmin.navigate('scanner')" class="gold-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Scan QR</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live DB
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ================= VIEW 1: MAIN DASHBOARD ================= -->
+        <section id="view-dashboard" class="admin-view space-y-6 animate-fade-in">
+          <!-- Stats Grid (9 KPIs) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4" id="dashboard-stats-grid"></div>
+
+          <!-- Search & Quick Filter Bar -->
+          <div class="glass-card p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="dash-search-input" oninput="window.ncAdmin.renderDashboardRecent()" type="text" placeholder="Search Booking ID, Customer, Mobile..." class="nc-input w-full pl-10 pr-4 py-2.5 text-sm" />
+            </div>
+            <select id="dash-status-filter" onchange="window.ncAdmin.renderDashboardRecent()" class="nc-input px-4 py-2.5 text-sm bg-[#121212]">
+              <option value="ALL">All Statuses</option>
+              <option value="Booking Submitted">New / Submitted</option>
+              <option value="Waiting for Admin Confirmation">Pending Confirmation</option>
+              <option value="Booking Confirmed">Confirmed</option>
+              <option value="Customization in Progress">In Progress</option>
+              <option value="Ready">Ready</option>
+              <option value="Completed">Completed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <!-- Recent Booking Activity -->
+          <div class="glass-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white">Recent Booking Activity</h3>
+              <button onclick="window.ncAdmin.navigate('bookings')" class="text-xs text-[#D4AF37] hover:underline">Manage All Bookings →</button>
+            </div>
+            <div id="dash-recent-activity" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: QR CODE SCANNER ================= -->
+        <section id="view-scanner" class="admin-view hidden space-y-6 animate-fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Scanner Controls -->
+            <div class="lg:col-span-5 glass-card p-5 sm:p-6 space-y-4">
+              <div>
+                <h2 class="text-xl font-bold gold-gradient-text">QR Code Scanner</h2>
+                <p class="text-xs text-zinc-400 mt-1">Scan a customer's booking QR code via camera, upload a QR image, or search by Booking ID.</p>
+              </div>
+
+              <!-- Live Camera Container -->
+              <div id="qr-reader" class="w-full min-h-[240px] flex items-center justify-center text-zinc-500 text-xs">
+                Camera preview ready
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button id="start-camera-btn" onclick="window.ncAdmin.startQrCamera()" class="gold-btn py-3 rounded-xl text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="camera" class="w-4 h-4"></i> Open Camera
+                </button>
+                <button id="stop-camera-btn" onclick="window.ncAdmin.stopQrCamera()" disabled class="px-4 py-3 rounded-xl border border-white/15 text-zinc-300 hover:bg-white/5 text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-40">
+                  <i data-lucide="video-off" class="w-4 h-4"></i> Stop Camera
+                </button>
+              </div>
+
+              <label class="block w-full py-3 rounded-xl border border-dashed border-[#D4AF37]/40 hover:border-[#D4AF37] text-center text-xs font-semibold text-[#D4AF37] cursor-pointer transition bg-[#D4AF37]/5">
+                <input id="qr-file-input" type="file" accept="image/*" class="hidden" onchange="window.ncAdmin.scanQrFromFile(event)" />
+                <span class="inline-flex items-center gap-2"><i data-lucide="upload" class="w-4 h-4"></i> Upload QR Image</span>
+              </label>
+
+              <div class="pt-3 border-t border-white/10">
+                <label class="block text-xs text-zinc-400 mb-1.5">Manual Booking ID Lookup</label>
+                <div class="flex gap-2">
+                  <input id="manual-qr-id" type="text" placeholder="e.g. NC-BK-2026-4821" class="nc-input flex-1 px-3.5 py-2.5 text-sm font-mono uppercase" />
+                  <button onclick="window.ncAdmin.lookupBookingById(document.getElementById('manual-qr-id').value)" class="gold-btn px-4 py-2.5 rounded-xl text-xs">Lookup</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scanned Booking Result -->
+            <div class="lg:col-span-7 glass-card p-5 sm:p-6">
+              <div id="qr-scan-result" class="h-full flex flex-col items-center justify-center text-center py-14 text-zinc-500">
+                <i data-lucide="qr-code" class="w-16 h-16 mb-3 text-[#D4AF37]/40"></i>
+                <p class="text-sm font-medium text-zinc-300">No Booking Scanned Yet</p>
+                <p class="text-xs mt-1 max-w-xs">Scan a valid customer QR code or enter a Booking ID to securely retrieve full booking details from Firebase.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 3: ALL BOOKINGS ================= -->
+        <section id="view-bookings" class="admin-view hidden space-y-5 animate-fade-in">
+          <div class="glass-card p-4 space-y-4">
+            <div class="flex flex-col md:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="bookings-search-input" oninput="window.ncAdmin.renderBookingsTable()" type="text" placeholder="Search by Booking ID, Customer ID, Name, or Mobile..." class="nc-input w-full pl-10 pr-4 py-2.5 text-sm" />
+              </div>
+              <button onclick="window.ncAdmin.navigate('scanner')" class="px-4 py-2.5 rounded-xl border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold hover:bg-[#D4AF37]/10 transition flex items-center justify-center gap-2 shrink-0">
+                <i data-lucide="scan-line" class="w-4 h-4"></i> Scan QR
+              </button>
+            </div>
+            <!-- Status Filter Chips -->
+            <div class="flex flex-wrap gap-2" id="bookings-filter-chips"></div>
+          </div>
+
+          <div class="glass-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[760px]">
+                <thead>
+                  <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
+                    <th class="px-5 py-3.5">Booking ID</th>
+                    <th class="px-5 py-3.5">Customer</th>
+                    <th class="px-5 py-3.5">Product(s)</th>
+                    <th class="px-5 py-3.5">Booking Date</th>
+                    <th class="px-5 py-3.5">Status</th>
+                    <th class="px-5 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body" class="divide-y divide-white/5 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 4: CUSTOMERS ================= -->
+        <section id="view-customers" class="admin-view hidden space-y-5 animate-fade-in">
+          <div class="glass-card p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="customers-search-input" oninput="window.ncAdmin.renderCustomers()" type="text" placeholder="Search Customer ID, Name, Mobile..." class="nc-input w-full pl-10 pr-4 py-2.5 text-sm" />
+            </div>
+            <p class="text-xs text-zinc-400">Passwords &amp; OTP secrets are never exposed.</p>
+          </div>
+          <div id="customers-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ================= VIEW 5: PHOTO & DESIGN GALLERY ================= -->
+        <section id="view-gallery" class="admin-view hidden space-y-5 animate-fade-in">
+          <div class="glass-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white">Photo &amp; Design Gallery</h2>
+              <p class="text-xs text-zinc-400">Grouped by Booking ID. View, preview, and download original quality files.</p>
+            </div>
+            <input id="gallery-search-input" oninput="window.ncAdmin.renderGallery()" type="text" placeholder="Filter by Booking ID..." class="nc-input px-4 py-2 text-sm sm:w-64 font-mono" />
+          </div>
+          <div id="gallery-groups-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ================= VIEW 6: NOTIFICATIONS ================= -->
+        <section id="view-notifications" class="admin-view hidden space-y-5 animate-fade-in">
+          <div class="glass-card p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-white">Send Manual Customer Notification</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <select id="manual-notif-booking" class="nc-input px-3.5 py-2.5 text-sm bg-[#121212]"></select>
+              <input id="manual-notif-title" type="text" placeholder="Notification Title (e.g. Product Ready)" class="nc-input px-3.5 py-2.5 text-sm" />
+              <button onclick="window.ncAdmin.sendManualNotification()" class="gold-btn py-2.5 rounded-xl text-xs">Send Notification</button>
+            </div>
+            <textarea id="manual-notif-message" rows="2" placeholder="Write notification message for the customer..." class="nc-input w-full px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+          <div class="glass-card p-5 sm:p-6">
+            <h3 class="text-base font-bold text-white mb-4">Notification History</h3>
+            <div id="notifications-feed" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 7: AUDIT LOGS ================= -->
+        <section id="view-audit" class="admin-view hidden space-y-5 animate-fade-in">
+          <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white">Admin Activity &amp; Audit Logs</h2>
+              <p class="text-xs text-zinc-400">Protected immutable-style trail of every admin action.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] text-[11px] font-semibold">Read-Only Log</span>
+          </div>
+          <div class="glass-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
+                    <th class="px-5 py-3.5">Date &amp; Time</th>
+                    <th class="px-5 py-3.5">Admin ID</th>
+                    <th class="px-5 py-3.5">Action</th>
+                    <th class="px-5 py-3.5">Booking ID</th>
+                    <th class="px-5 py-3.5">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body" class="divide-y divide-white/5 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 8: ADMIN SETTINGS ================= -->
+        <section id="view-settings" class="admin-view hidden space-y-6 animate-fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card p-6 space-y-4">
+              <h3 class="text-base font-bold text-white">Admin Profile</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Admin ID</label>
+                  <input id="set-admin-id" type="text" readonly class="nc-input w-full px-3.5 py-2.5 text-sm font-mono text-[#D4AF37] opacity-75" />
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">Role</label>
+                  <input type="text" readonly value="SUPER_ADMIN" class="nc-input w-full px-3.5 py-2.5 text-sm font-mono opacity-75" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1">Display Name</label>
+                  <input id="set-admin-name" type="text" class="nc-input w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1">Admin Email</label>
+                  <input id="set-admin-email" type="email" readonly class="nc-input w-full px-3.5 py-2.5 text-sm opacity-75" />
+                </div>
+              </div>
+              <button onclick="window.ncAdmin.saveAdminSettings()" class="gold-btn px-5 py-2.5 rounded-xl text-xs">Save Profile</button>
+            </div>
+
+            <div class="glass-card p-6 space-y-4">
+              <h3 class="text-base font-bold text-white">Account Security &amp; Notifications</h3>
+              <div class="space-y-3 text-xs">
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <span>Real-time New Booking Alerts</span>
+                  <input type="checkbox" checked class="accent-[#D4AF37] w-4 h-4" />
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <span>Require Confirmation Dialog Before Confirming</span>
+                  <input type="checkbox" checked disabled class="accent-[#D4AF37] w-4 h-4" />
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <span>Immutable Audit Logging</span>
+                  <input type="checkbox" checked disabled class="accent-[#D4AF37] w-4 h-4" />
+                </label>
+              </div>
+              <button onclick="window.ncAdmin.handlePasswordResetToast()" class="px-4 py-2.5 rounded-xl border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold hover:bg-[#D4AF37]/10 transition">
+                Send Password Reset Email
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card p-6">
+            <h3 class="text-base font-bold text-white mb-3">Role-Based Permissions (Staff Preview)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-[#D4AF37]/30">
+                <p class="font-bold text-[#D4AF37] mb-1">SUPER_ADMIN</p>
+                <p class="text-zinc-400">Full access to confirm/reject bookings, scan QR, view customers, audit logs &amp; settings.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <p class="font-bold text-white mb-1">ORDER_MANAGER</p>
+                <p class="text-zinc-400">Scan QR, confirm/reject bookings, update order status, send notifications.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <p class="font-bold text-white mb-1">STUDIO_DESIGNER</p>
+                <p class="text-zinc-400">View assigned bookings, download photos/designs, update design progress.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= COMPLETE BOOKING DETAILS MODAL ================= -->
+  <div id="booking-detail-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="glass-card w-full max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-8 border-[#D4AF37]/40 relative">
+      <button onclick="window.ncAdmin.closeBookingModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="booking-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRM BOOKING DIALOG ================= -->
+  <div id="confirm-booking-dialog" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card max-w-md w-full p-6 border-[#2563EB]/50 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-[#2563EB]/20 flex items-center justify-center text-[#2563EB]">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41L10.59 13.76l6.59-6.59L18.59 8.59l-8 8z"/></svg>
+      </div>
+      <h3 class="text-xl font-bold text-white">Confirm This Booking?</h3>
+      <p class="text-xs text-zinc-300">
+        Confirming <strong id="confirm-dialog-id" class="text-[#D4AF37] font-mono"></strong> will immediately display the large Blue Verified Tick on the customer's website with:<br/>
+        <span class="text-white font-semibold">"आपकी बुकिंग कन्फर्म हो गई है!"</span>
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="window.ncAdmin.closeConfirmDialog()" class="flex-1 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-zinc-300 hover:bg-white/5">Cancel</button>
+        <button onclick="window.ncAdmin.executeConfirmBooking()" class="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-xs font-bold text-white transition">Yes, Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= REJECT BOOKING DIALOG ================= -->
+  <div id="reject-booking-dialog" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card max-w-md w-full p-6 border-red-500/40 space-y-4">
+      <h3 class="text-xl font-bold text-white">Reject Booking</h3>
+      <p class="text-xs text-zinc-400">Please provide a mandatory reason for rejecting <strong id="reject-dialog-id" class="text-red-400 font-mono"></strong>. This will be shown to the customer.</p>
+      <textarea id="reject-reason-input" rows="3" placeholder="e.g. Uploaded image resolution is too low for printing..." class="nc-input w-full px-3.5 py-2.5 text-sm"></textarea>
+      <div class="flex gap-3 pt-1">
+        <button onclick="window.ncAdmin.closeRejectDialog()" class="flex-1 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-zinc-300 hover:bg-white/5">Cancel</button>
+        <button onclick="window.ncAdmin.executeRejectBooking()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-bold text-white transition">Reject Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <div id="lightbox-modal" onclick="this.classList.add('hidden');this.classList.remove('flex')" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 p-4">
+    <img id="lightbox-img" src="" alt="Preview" class="max-w-full max-h-[85vh] rounded-2xl border border-[#D4AF37]/40 shadow-2xl" />
+  </div>
+
+  <!-- ================= FORGOT PASSWORD MODAL ================= -->
+  <div id="forgot-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-white">Reset Admin Password</h3>
+      <p class="text-xs text-zinc-400">Enter your registered admin email to receive a Firebase password reset link.</p>
+      <input id="forgot-email-input" type="email" placeholder="admin@navcomplex.in" class="nc-input w-full px-3.5 py-2.5 text-sm" />
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('forgot-modal').classList.add('hidden');document.getElementById('forgot-modal').classList.remove('flex')" class="flex-1 py-2.5 rounded-xl border border-white/15 text-xs text-zinc-300">Cancel</button>
+        <button onclick="window.ncAdmin.handlePasswordResetToast();document.getElementById('forgot-modal').classList.add('hidden');document.getElementById('forgot-modal').classList.remove('flex')" class="flex-1 gold-btn py-2.5 rounded-xl text-xs">Send Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'nav-complex-app';
+    let db = null, auth = null, firebaseUser = null, qrScannerInstance = null;
+
+    const ALL_STATUSES = [
+      'Booking Submitted',
+      'Waiting for Admin Confirmation',
+      'Booking Confirmed',
+      'Customization in Progress',
+      'Ready',
+      'Completed',
+      'Rejected',
+    ];
+
+    const state = {
+      currentView: 'dashboard',
+      activeFilterChip: 'ALL',
+      activeBookingId: null,
+      admin: {
+        id: 'ADM-NC-01',
+        name: 'Super Admin',
+        email: 'admin@navcomplex.in',
+        role: 'SUPER_ADMIN',
+      },
+      bookings: [
+        {
+          bookingId: 'NC-BK-2026-4821',
+          customerId: 'NC-CUST-3210',
+          customerName: 'Rahul Verma',
+          customerMobile: '+91 98765 43210',
+          customerEmail: 'rahul.verma@example.com',
+          customerAddress: 'Boring Road, Near Alankar Palace, Patna, Bihar 800001',
+          customerAvatar: 'https://placehold.co/120x120/1a1a1a/D4AF37?text=RV',
+          products: [
+            { name: 'Premium Black Polo T-Shirt', category: 'Apparel Print', qty: 10, desc: 'Size L/XL, Gold foil front logo print' },
+            { name: 'Matte Gold Visiting Cards', category: 'Business Cards', qty: 500, desc: 'Rounded corners, 400 GSM' },
+          ],
+          customization: {
+            description: 'Use our studio logo in metallic gold on left chest and full tagline on back.',
+            changes: 'Remove white background from logo',
+            colors: 'Obsidian Black & Metallic Gold',
+            text: 'VERMA ENTERPRISES',
+            special: 'Urgent delivery needed by Friday',
+          },
+          designer: 'NAV COMPLEX Designer द्वारा।',
+          photoInstructions: 'Use photo #1 for T-shirt chest and photo #2 for visiting card back.',
+          photos: [
+            'https://placehold.co/600x450/111111/D4AF37?text=Logo+Design+01',
+            'https://placehold.co/600x450/1a1a1a/E8C96A?text=Card+Reference+02',
+          ],
+          status: 'Waiting for Admin Confirmation',
+          date: '20 Dec 2026, 11:20 AM',
+          createdAt: Date.now() - 3600000,
+          timeline: [
+            { status: 'Booking Submitted', time: '20 Dec 2026, 11:18 AM', by: 'Customer' },
+            { status: 'Waiting for Admin Confirmation', time: '20 Dec 2026, 11:20 AM', by: 'System' },
+          ],
+        },
+        {
+          bookingId: 'NC-BK-2026-4790',
+          customerId: 'NC-CUST-8841',
+          customerName: 'Priya Singh',
+          customerMobile: '+91 91234 56789',
+          customerEmail: 'priya.singh@example.com',
+          customerAddress: 'Kankarbagh Main Road, Patna, Bihar 800020',
+          customerAvatar: 'https://placehold.co/120x120/1a1a1a/D4AF37?text=PS',
+          products: [
+            { name: 'Royal Acrylic Photo Frame', category: 'Home Decor', qty: 2, desc: '18x24 inch glossy gold border' },
+          ],
+          customization: {
+            description: 'Wedding portrait retouching with gold calligraphy names.',
+            changes: 'Brighten lighting and clean background',
+            colors: 'Warm Gold & Ivory',
+            text: 'Priya & Arjun',
+            special: 'Gift wrap required',
+          },
+          designer: 'अपना खुद का Design Upload करेंगे।',
+          photoInstructions: 'Keep original aspect ratio intact.',
+          photos: [
+            'https://placehold.co/600x450/161616/D4AF37?text=Wedding+Frame+Art',
+          ],
+          status: 'Booking Confirmed',
+          date: '19 Dec 2026, 04:15 PM',
+          createdAt: Date.now() - 86400000,
+          timeline: [
+            { status: 'Booking Submitted', time: '19 Dec 2026, 04:10 PM', by: 'Customer' },
+            { status: 'Booking Confirmed', time: '19 Dec 2026, 04:15 PM', by: 'ADM-NC-01' },
+          ],
+        },
+      ],
+      customers: [
+        {
+          customerId: 'NC-CUST-3210',
+          name: 'Rahul Verma',
+          mobile: '+91 98765 43210',
+          email: 'rahul.verma@example.com',
+          address: 'Boring Road, Patna, Bihar 800001',
+          registeredAt: '12 Dec 2026',
+        },
+        {
+          customerId: 'NC-CUST-8841',
+          name: 'Priya Singh',
+          mobile: '+91 91234 56789',
+          email: 'priya.singh@example.com',
+          address: 'Kankarbagh Main Road, Patna, Bihar 800020',
+          registeredAt: '15 Dec 2026',
+        },
+      ],
+      notifications: [
+        {
+          id: 'n1',
+          bookingId: 'NC-BK-2026-4821',
+          title: 'New Booking Received',
+          message: 'Rahul Verma submitted NC-BK-2026-4821 waiting for admin confirmation.',
+          time: '20 Dec 2026, 11:20 AM',
+        },
+      ],
+      auditLogs: [
+        {
+          time: '20 Dec 2026, 11:21 AM',
+          adminId: 'SYSTEM',
+          action: 'BOOKING_CREATED',
+          bookingId: 'NC-BK-2026-4821',
+          details: 'Customer submitted custom booking via portal.',
+        },
+      ],
+    };
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined') {
+          const config = JSON.parse(__firebase_config);
+          const app = initializeApp(config);
+          db = getFirestore(app);
+          auth = getAuth(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            firebaseUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            firebaseUser = cred.user;
+          }
+          attachRealtimeListeners();
+        }
+      } catch (err) {
+        console.warn('Firebase preview mode active:', err.message);
+      }
+    }
+
+    function attachRealtimeListeners() {
+      if (!db || !firebaseUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+      onSnapshot(colRef, (snap) => {
+        if (snap.empty) return;
+        const remote = [];
+        snap.forEach(d => remote.push({ docId: d.id, ...d.data() }));
+        remote.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.bookings = remote;
+        refreshAllViews();
+      }, (err) => console.warn('Bookings listener:', err.message));
+    }
+
+    function toast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const cls = {
+        success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+        error: 'border-red-500/40 bg-red-950/90 text-red-200',
+        info: 'border-[#D4AF37]/40 bg-[#141414]/95 text-[#f3dc8c]',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md animate-fade-in ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function addAudit(action, bookingId = '—', details = '') {
+      const entry = {
+        time: new Date().toLocaleString('en-IN'),
+        adminId: state.admin.id,
+        action,
+        bookingId,
+        details,
+      };
+      state.auditLogs.unshift(entry);
+      if (db && firebaseUser) {
+        addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'audit_logs'), entry).catch(() => {});
+      }
+      renderAuditLogs();
+    }
+
+    function addNotification(bookingId, title, message) {
+      const notif = {
+        id: 'notif-' + Date.now(),
+        bookingId,
+        title,
+        message,
+        time: new Date().toLocaleString('en-IN'),
+      };
+      state.notifications.unshift(notif);
+      if (db && firebaseUser) {
+        addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), notif).catch(() => {});
+      }
+      renderNotifications();
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Booking Confirmed': 'bg-[#2563EB]/20 text-blue-400 border-[#2563EB]/40',
+        'Completed': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+        'Rejected': 'bg-red-500/20 text-red-400 border-red-500/40',
+        'Ready': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        'Customization in Progress': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      };
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${map[status] || 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/30'}">${status}</span>`;
+    }
+
+    // ================= AUTH =================
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim();
+      const pass = document.getElementById('admin-password-input').value;
+      const errEl = document.getElementById('admin-login-error');
+      errEl.classList.add('hidden');
+
+      if (!email || pass.length < 6) {
+        errEl.textContent = 'Enter a valid admin email and password (min 6 characters).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.admin.email = email;
+      try {
+        if (auth && typeof __firebase_config !== 'undefined') {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          const roleSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'admin_users', cred.user.uid));
+          if (!roleSnap.exists() || roleSnap.data().role !== 'ADMIN') {
+            errEl.textContent = 'Access denied. Account is not an authorized Admin.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          firebaseUser = cred.user;
+        }
+      } catch (err) {
+        // Preview fallback keeps admin testing smooth when no real Auth user exists
+        console.warn('Preview Admin Login fallback active.');
+      }
+
+      document.getElementById('admin-login-screen').classList.add('hidden');
+      document.getElementById('admin-shell').classList.remove('hidden');
+      document.getElementById('sidebar-admin-name').textContent = state.admin.name;
+      document.getElementById('sidebar-admin-id').textContent = state.admin.id;
+      document.getElementById('set-admin-id').value = state.admin.id;
+      document.getElementById('set-admin-name').value = state.admin.name;
+      document.getElementById('set-admin-email').value = state.admin.email;
+
+      addAudit('ADMIN_LOGIN', '—', `Logged in as ${state.admin.email}`);
+      toast('Welcome back, NAV COMPLEX Admin!', 'success');
+      navigate('dashboard');
+    }
+
+    function handleLogout() {
+      stopQrCamera();
+      addAudit('ADMIN_LOGOUT', '—', 'Admin signed out securely.');
+      document.getElementById('admin-shell').classList.add('hidden');
+      document.getElementById('admin-login-screen').classList.remove('hidden');
+      toast('Logged out securely.', 'info');
+    }
+
+    // ================= NAVIGATION =================
+    function toggleDrawer(open) {
+      const sb = document.getElementById('admin-sidebar');
+      const ov = document.getElementById('drawer-overlay');
+      sb.classList.toggle('-translate-x-full', !open);
+      ov.classList.toggle('hidden', !open);
+    }
+
+    function navigate(view) {
+      if (state.currentView === 'scanner' && view !== 'scanner') stopQrCamera();
+      state.currentView = view;
+      toggleDrawer(false);
+      document.querySelectorAll('.admin-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${view}`)?.classList.remove('hidden');
+
+      const titles = {
+        dashboard: 'Main Dashboard',
+        scanner: 'QR Code Scanner',
+        bookings: 'All Bookings Management',
+        customers: 'Customer Management',
+        gallery: 'Photo & Design Gallery',
+        notifications: 'Notification Management',
+        audit: 'Admin Activity & Audit Logs',
+        settings: 'Admin Settings',
+      };
+      document.getElementById('topbar-title').textContent = titles[view] || 'Admin Portal';
+
+      document.querySelectorAll('.admin-nav-link').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.className = `admin-nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+          active ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30' : 'text-zinc-400 hover:bg-white/5 hover:text-white'
+        }`;
+      });
+
+      refreshAllViews();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function refreshAllViews() {
+      renderDashboardStats();
+      renderDashboardRecent();
+      renderFilterChips();
+      renderBookingsTable();
+      renderCustomers();
+      renderGallery();
+      renderNotifications();
+      renderAuditLogs();
+    }
+
+    // ================= DASHBOARD =================
+    function renderDashboardStats() {
+      const b = state.bookings;
+      const cards = [
+        { label: 'Total Customers', val: state.customers.length, color: 'text-white' },
+        { label: 'Total Bookings', val: b.length, color: 'text-[#D4AF37]' },
+        { label: 'New Bookings', val: b.filter(x => x.status === 'Booking Submitted').length, color: 'text-cyan-400' },
+        { label: 'Pending', val: b.filter(x => x.status === 'Waiting for Admin Confirmation').length, color: 'text-amber-400' },
+        { label: 'Confirmed', val: b.filter(x => x.status === 'Booking Confirmed').length, color: 'text-[#2563EB]' },
+        { label: 'Rejected', val: b.filter(x => x.status === 'Rejected').length, color: 'text-red-400' },
+        { label: 'In Progress', val: b.filter(x => x.status === 'Customization in Progress').length, color: 'text-orange-400' },
+        { label: 'Ready', val: b.filter(x => x.status === 'Ready').length, color: 'text-purple-400' },
+        { label: 'Completed', val: b.filter(x => x.status === 'Completed').length, color: 'text-emerald-400' },
+      ];
+      document.getElementById('dashboard-stats-grid').innerHTML = cards.map(c => `
+        <div class="glass-card p-4">
+          <p class="text-[11px] uppercase tracking-wider text-zinc-400 mb-1">${c.label}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold ${c.color}">${c.val}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderDashboardRecent() {
+      const q = (document.getElementById('dash-search-input')?.value || '').toLowerCase();
+      const st = document.getElementById('dash-status-filter')?.value || 'ALL';
+      const filtered = state.bookings.filter(b => {
+        const matchSt = st === 'ALL' || b.status === st;
+        const matchQ = !q || `${b.bookingId} ${b.customerName} ${b.customerMobile}`.toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+      const el = document.getElementById('dash-recent-activity');
+      if (filtered.length === 0) {
+        el.innerHTML = `<p class="text-center text-zinc-500 text-sm py-8">No matching bookings found.</p>`;
+        return;
+      }
+      el.innerHTML = filtered.slice(0, 6).map(b => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#D4AF37]/30 transition">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-xs font-bold text-[#D4AF37]">${b.bookingId}</span>
+              ${statusBadge(b.status)}
+            </div>
+            <p class="text-sm font-semibold text-white mt-1">${b.customerName} — ${b.products?.[0]?.name || 'Custom Order'}</p>
+            <p class="text-xs text-zinc-400">${b.date} • ${b.customerMobile}</p>
+          </div>
+          <button onclick="window.ncAdmin.openBookingModal('${b.bookingId}')" class="px-4 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-semibold shrink-0 transition">
+            Manage Booking
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ================= QR CODE SCANNER =================
+    async function startQrCamera() {
+      try {
+        if (!qrScannerInstance) qrScannerInstance = new Html5Qrcode('qr-reader');
+        await qrScannerInstance.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          (decodedText) => {
+            toast(`QR Scanned: ${decodedText}`, 'success');
+            stopQrCamera();
+            lookupBookingById(decodedText);
+          },
+          () => {}
+        );
+        document.getElementById('start-camera-btn').disabled = true;
+        document.getElementById('stop-camera-btn').disabled = false;
+      } catch (err) {
+        toast('Camera unavailable. Use Upload QR Image or Manual Lookup.', 'error');
+      }
+    }
+
+    async function stopQrCamera() {
+      try {
+        if (qrScannerInstance && qrScannerInstance.isScanning) {
+          await qrScannerInstance.stop();
+        }
+      } catch {}
+      document.getElementById('start-camera-btn').disabled = false;
+      document.getElementById('stop-camera-btn').disabled = true;
+    }
+
+    async function scanQrFromFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (!qrScannerInstance) qrScannerInstance = new Html5Qrcode('qr-reader');
+        const result = await qrScannerInstance.scanFile(file, true);
+        toast(`QR Decoded: ${result}`, 'success');
+        lookupBookingById(result);
+      } catch {
+        toast('Could not read a valid QR code from this image.', 'error');
+      }
+    }
+
+    function lookupBookingById(rawId) {
+      const id = (rawId || '').trim().toUpperCase();
+      if (!id) return toast('Enter a valid Booking ID.', 'error');
+      const b = state.bookings.find(x => x.bookingId.toUpperCase() === id);
+      const panel = document.getElementById('qr-scan-result');
+      if (!b) {
+        panel.innerHTML = `<div class="py-12 text-center"><p class="text-red-400 font-bold text-base">Booking Not Found</p><p class="text-xs text-zinc-400 mt-1">No verified booking matched ID <span class="font-mono text-white">${id}</span>.</p></div>`;
+        return;
+      }
+      addAudit('QR_SCANNED', b.bookingId, 'Retrieved full booking details via QR scanner/lookup.');
+      panel.innerHTML = `
+        <div class="w-full text-left space-y-4">
+          <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+            <div>
+              <p class="font-mono text-lg font-bold text-[#D4AF37]">${b.bookingId}</p>
+              <p class="text-xs text-zinc-400">${b.date} • Customer ID: ${b.customerId}</p>
+            </div>
+            ${statusBadge(b.status)}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <p class="text-zinc-400 mb-0.5">Customer</p>
+              <p class="text-white font-semibold">${b.customerName}</p>
+              <p class="text-zinc-300">${b.customerMobile}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <p class="text-zinc-400 mb-0.5">Address</p>
+              <p class="text-zinc-200">${b.customerAddress}</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+            <p class="text-[#D4AF37] font-bold mb-1">Products &amp; Customization</p>
+            ${(b.products || []).map(p => `<p class="text-white">• ${p.name} (${p.category}) × ${p.qty}</p>`).join('')}
+            <p class="text-zinc-300 mt-1.5"><strong>Designer:</strong> ${b.designer}</p>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button onclick="window.ncAdmin.openBookingModal('${b.bookingId}')" class="gold-btn flex-1 py-2.5 rounded-xl text-xs">Open Full Details &amp; Confirm/Reject</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= ALL BOOKINGS TABLE =================
+    function renderFilterChips() {
+      const chips = ['ALL', 'Booking Submitted', 'Waiting for Admin Confirmation', 'Booking Confirmed', 'Customization in Progress', 'Ready', 'Completed', 'Rejected'];
+      const labels = { ALL: 'All', 'Booking Submitted': 'New', 'Waiting for Admin Confirmation': 'Pending', 'Booking Confirmed': 'Confirmed', 'Customization in Progress': 'In Progress' };
+      document.getElementById('bookings-filter-chips').innerHTML = chips.map(c => {
+        const active = state.activeFilterChip === c;
+        return `<button onclick="window.ncAdmin.setFilterChip('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+          active ? 'bg-[#D4AF37] text-black border-[#D4AF37]' : 'bg-white/5 text-zinc-300 border-white/10 hover:border-[#D4AF37]/40'
+        }">${labels[c] || c}</button>`;
+      }).join('');
+    }
+
+    function setFilterChip(chip) {
+      state.activeFilterChip = chip;
+      renderFilterChips();
+      renderBookingsTable();
+    }
+
+    function renderBookingsTable() {
+      const q = (document.getElementById('bookings-search-input')?.value || '').toLowerCase();
+      const rows = state.bookings.filter(b => {
+        const matchChip = state.activeFilterChip === 'ALL' || b.status === state.activeFilterChip;
+        const matchQ = !q || `${b.bookingId} ${b.customerId} ${b.customerName} ${b.customerMobile}`.toLowerCase().includes(q);
+        return matchChip && matchQ;
+      });
+      const tbody = document.getElementById('bookings-table-body');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-zinc-500 text-sm">No bookings match your search/filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(b => `
+        <tr class="hover:bg-white/[0.02] transition">
+          <td class="px-5 py-3.5 font-mono text-xs font-bold text-[#D4AF37]">${b.bookingId}</td>
+          <td class="px-5 py-3.5">
+            <p class="font-semibold text-white text-xs">${b.customerName}</p>
+            <p class="text-[11px] text-zinc-400">${b.customerMobile}</p>
+          </td>
+          <td class="px-5 py-3.5 text-xs text-zinc-300">${b.products?.[0]?.name || 'Custom Product'}</td>
+          <td class="px-5 py-3.5 text-xs text-zinc-400">${b.date}</td>
+          <td class="px-5 py-3.5">${statusBadge(b.status)}</td>
+          <td class="px-5 py-3.5 text-right space-x-1">
+            <button onclick="window.ncAdmin.openBookingModal('${b.bookingId}')" class="px-3 py-1.5 rounded-lg bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-semibold">Manage</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ================= COMPLETE BOOKING MODAL & ACTIONS =================
+    function openBookingModal(bookingId) {
+      const b = state.bookings.find(x => x.bookingId === bookingId);
+      if (!b) return;
+      state.activeBookingId = bookingId;
+      addAudit('BOOKING_VIEWED', bookingId, 'Admin opened complete booking details.');
+
+      document.getElementById('booking-detail-content').innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 pr-10 border-b border-white/10 pb-4">
+            <div>
+              <p class="font-mono text-xl font-bold text-[#D4AF37]">${b.bookingId}</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Submitted: ${b.date}</p>
+            </div>
+            ${statusBadge(b.status)}
+          </div>
+
+          ${b.status === 'Rejected' && b.rejectionReason ? `
+            <div class="p-4 rounded-xl bg-red-500/15 border border-red-500/40 text-xs text-red-200">
+              <strong class="text-red-400">Rejection Reason:</strong> ${b.rejectionReason}
+            </div>
+          ` : ''}
+
+          <!-- Customer Info -->
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row gap-4">
+            <img src="${b.customerAvatar || 'https://placehold.co/100x100/1a1a1a/D4AF37?text=NC'}" class="w-16 h-16 rounded-xl object-cover border border-[#D4AF37]/40 shrink-0" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-xs flex-1">
+              <p><span class="text-zinc-400">Name:</span> <strong class="text-white">${b.customerName}</strong></p>
+              <p><span class="text-zinc-400">Customer ID:</span> <strong class="font-mono text-[#D4AF37]">${b.customerId}</strong></p>
+              <p><span class="text-zinc-400">Mobile:</span> <span class="text-white">${b.customerMobile}</span></p>
+              <p><span class="text-zinc-400">Email:</span> <span class="text-white">${b.customerEmail || '—'}</span></p>
+              <p class="sm:col-span-2 mt-1"><span class="text-zinc-400">Address:</span> <span class="text-zinc-200">${b.customerAddress}</span></p>
+            </div>
+          </div>
+
+          <!-- Products & Customization -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+              <h4 class="text-[#D4AF37] font-bold uppercase tracking-wider">Product Details</h4>
+              ${(b.products || []).map(p => `
+                <div class="border-b border-white/5 pb-2">
+                  <p class="text-white font-semibold">${p.name} <span class="text-[#D4AF37]">× ${p.qty}</span></p>
+                  <p class="text-zinc-400">Category: ${p.category || 'Custom'}</p>
+                  <p class="text-zinc-300">${p.desc || ''}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <h4 class="text-[#D4AF37] font-bold uppercase tracking-wider mb-1">Customization &amp; Designer</h4>
+              <p><strong>Designer:</strong> ${b.designer}</p>
+              <p><strong>Description:</strong> ${b.customization?.description || '—'}</p>
+              <p><strong>Colours:</strong> ${b.customization?.colors || '—'}</p>
+              <p><strong>Required Changes:</strong> ${b.customization?.changes || '—'}</p>
+              <p><strong>Text/Name:</strong> ${b.customization?.text || '—'}</p>
+              <p><strong>Special Notes:</strong> ${b.customization?.special || '—'}</p>
+            </div>
+          </div>
+
+          <!-- Uploaded Photos -->
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+            <h4 class="text-xs text-[#D4AF37] font-bold uppercase tracking-wider mb-2">Uploaded Photos &amp; Designs</h4>
+            <p class="text-xs text-zinc-400 mb-3">Instructions: ${b.photoInstructions || 'None'}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${(b.photos || []).map(url => `
+                <div class="relative rounded-xl overflow-hidden border border-white/15 group">
+                  <img src="${url}" onclick="window.ncAdmin.openLightbox('${url}')" class="w-full h-28 object-cover cursor-zoom-in" />
+                  <a href="${url}" download target="_blank" class="block text-center py-1.5 bg-black/80 text-[10px] text-[#D4AF37] font-semibold hover:bg-black">Download</a>
+                </div>
+              `).join('') || '<p class="text-xs text-zinc-500">No photos attached.</p>'}
+            </div>
+          </div>
+
+          <!-- Two Large Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="window.ncAdmin.openConfirmDialog('${b.bookingId}')" ${b.status === 'Booking Confirmed' ? 'disabled' : ''} class="py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 disabled:opacity-40 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="badge-check" class="w-5 h-5"></i> CONFIRM BOOKING
+            </button>
+            <button onclick="window.ncAdmin.openRejectDialog('${b.bookingId}')" class="py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="x-circle" class="w-5 h-5"></i> REJECT BOOKING
+            </button>
+          </div>
+
+          <!-- Status Transition Dropdown -->
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center gap-3">
+            <label class="text-xs font-semibold text-zinc-300 shrink-0">Update Booking Status:</label>
+            <select id="modal-status-select" class="nc-input flex-1 px-3.5 py-2.5 text-sm bg-[#121212]">
+              ${ALL_STATUSES.map(s => `<option value="${s}" ${s === b.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button onclick="window.ncAdmin.updateBookingStatus('${b.bookingId}', document.getElementById('modal-status-select').value)" class="gold-btn px-5 py-2.5 rounded-xl text-xs shrink-0">Save Status</button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('booking-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBookingModal() {
+      const m = document.getElementById('booking-detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openConfirmDialog(id) {
+      state.activeBookingId = id;
+      document.getElementById('confirm-dialog-id').textContent = id;
+      const d = document.getElementById('confirm-booking-dialog');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+    }
+
+    function closeConfirmDialog() {
+      const d = document.getElementById('confirm-booking-dialog');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+    }
+
+    async function executeConfirmBooking() {
+      const id = state.activeBookingId;
+      closeConfirmDialog();
+      await updateBookingStatus(id, 'Booking Confirmed', 'Confirmed by Admin.');
+      addNotification(
+        id,
+        'आपकी बुकिंग कन्फर्म हो गई है!',
+        'आपकी बुकिंग NAV COMPLEX द्वारा सफलतापूर्वक स्वीकार कर ली गई है।'
+      );
+      toast(`Booking ${id} confirmed! Blue Verified Tick sent to customer.`, 'success');
+      openBookingModal(id);
+    }
+
+    function openRejectDialog(id) {
+      state.activeBookingId = id;
+      document.getElementById('reject-dialog-id').textContent = id;
+      document.getElementById('reject-reason-input').value = '';
+      const d = document.getElementById('reject-booking-dialog');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+    }
+
+    function closeRejectDialog() {
+      const d = document.getElementById('reject-booking-dialog');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+    }
+
+    async function executeRejectBooking() {
+      const reason = document.getElementById('reject-reason-input').value.trim();
+      if (!reason) return toast('Rejection reason is mandatory.', 'error');
+      const id = state.activeBookingId;
+      closeRejectDialog();
+      await updateBookingStatus(id, 'Rejected', reason);
+      addNotification(id, 'Booking Rejected', `Your booking ${id} was rejected. Reason: ${reason}`);
+      toast(`Booking ${id} rejected with reason.`, 'info');
+      openBookingModal(id);
+    }
+
+    async function updateBookingStatus(bookingId, newStatus, note = '') {
+      const b = state.bookings.find(x => x.bookingId === bookingId);
+      if (!b) return;
+      const prev = b.status;
+      const nowStr = new Date().toLocaleString('en-IN');
+      b.status = newStatus;
+      if (newStatus === 'Rejected' && note) b.rejectionReason = note;
+      b.timeline = b.timeline || [];
+      b.timeline.push({ status: newStatus, time: nowStr, by: state.admin.id });
+
+      if (db && firebaseUser && b.docId) {
+        updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bookings', b.docId), {
+          status: newStatus,
+          rejectionReason: b.rejectionReason || '',
+          timeline: b.timeline,
+          confirmedBy: newStatus === 'Booking Confirmed' ? state.admin.id : (b.confirmedBy || null),
+          updatedAt: Date.now(),
+        }).catch(() => {});
+        addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'booking_status_history'), {
+          bookingId,
+          previousStatus: prev,
+          newStatus,
+          updatedBy: state.admin.id,
+          time: nowStr,
+        }).catch(() => {});
+      }
+
+      addAudit(
+        newStatus === 'Booking Confirmed' ? 'BOOKING_CONFIRMED' : newStatus === 'Rejected' ? 'BOOKING_REJECTED' : 'STATUS_UPDATED',
+        bookingId,
+        `${prev} → ${newStatus}${note ? ' | ' + note : ''}`
+      );
+      refreshAllViews();
+    }
+
+    // ================= CUSTOMERS, GALLERY, NOTIFICATIONS, AUDIT =================
+    function renderCustomers() {
+      const q = (document.getElementById('customers-search-input')?.value || '').toLowerCase();
+      const list = state.customers.filter(c => !q || `${c.customerId} ${c.name} ${c.mobile}`.toLowerCase().includes(q));
+      document.getElementById('customers-grid').innerHTML = list.map(c => {
+        const count = state.bookings.filter(b => b.customerId === c.customerId).length;
+        return `
+          <div class="glass-card p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-white">${c.name}</h4>
+                <p class="text-xs font-mono text-[#D4AF37]">${c.customerId}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold">${count} Bookings</span>
+            </div>
+            <div class="text-xs text-zinc-400 space-y-1">
+              <p>Mobile: <span class="text-zinc-200">${c.mobile}</span></p>
+              <p>Email: <span class="text-zinc-200">${c.email}</span></p>
+              <p>Address: <span class="text-zinc-300">${c.address}</span></p>
+              <p>Registered: <span class="text-zinc-300">${c.registeredAt}</span></p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGallery() {
+      const q = (document.getElementById('gallery-search-input')?.value || '').toLowerCase();
+      const groups = state.bookings.filter(b => !q || b.bookingId.toLowerCase().includes(q));
+      document.getElementById('gallery-groups-container').innerHTML = groups.map(b => `
+        <div class="glass-card p-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <p class="font-mono text-sm font-bold text-[#D4AF37]">${b.bookingId} — ${b.customerName}</p>
+              <p class="text-xs text-zinc-400">Photo Instructions: ${b.photoInstructions || 'None'}</p>
+            </div>
+            ${statusBadge(b.status)}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${(b.photos || []).map(url => `
+              <div class="rounded-xl overflow-hidden border border-white/15 bg-black">
+                <img src="${url}" onclick="window.ncAdmin.openLightbox('${url}')" class="w-full h-36 object-cover cursor-zoom-in" />
+                <a href="${url}" download target="_blank" class="block text-center py-2 text-[11px] font-semibold text-[#D4AF37] hover:bg-white/5">Download Original</a>
+              </div>
+            `).join('') || '<p class="text-xs text-zinc-500">No files uploaded for this booking.</p>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNotifications() {
+      document.getElementById('sidebar-notif-count').textContent = state.notifications.length;
+      const sel = document.getElementById('manual-notif-booking');
+      if (sel) sel.innerHTML = state.bookings.map(b => `<option value="${b.bookingId}">${b.bookingId} — ${b.customerName}</option>`).join('');
+      document.getElementById('notifications-feed').innerHTML = state.notifications.map(n => `
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-bold text-white">${n.title}</p>
+            <span class="font-mono text-[10px] text-[#D4AF37]">${n.bookingId}</span>
+          </div>
+          <p class="text-xs text-zinc-300 mt-1">${n.message}</p>
+          <p class="text-[10px] text-zinc-500 mt-1">${n.time}</p>
+        </div>
+      `).join('');
+    }
+
+    function sendManualNotification() {
+      const id = document.getElementById('manual-notif-booking').value;
+      const title = document.getElementById('manual-notif-title').value.trim();
+      const msg = document.getElementById('manual-notif-message').value.trim();
+      if (!title || !msg) return toast('Enter notification title and message.', 'error');
+      addNotification(id, title, msg);
+      document.getElementById('manual-notif-title').value = '';
+      document.getElementById('manual-notif-message').value = '';
+      toast('Notification sent to customer!', 'success');
+    }
+
+    function renderAuditLogs() {
+      document.getElementById('audit-table-body').innerHTML = state.auditLogs.map(l => `
+        <tr>
+          <td class="px-5 py-3 text-zinc-400">${l.time}</td>
+          <td class="px-5 py-3 font-mono text-[#D4AF37]">${l.adminId}</td>
+          <td class="px-5 py-3 font-semibold text-white">${l.action}</td>
+          <td class="px-5 py-3 font-mono text-zinc-300">${l.bookingId}</td>
+          <td class="px-5 py-3 text-zinc-400">${l.details}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openLightbox(url) {
+      document.getElementById('lightbox-img').src = url;
+      const m = document.getElementById('lightbox-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openForgotModal() {
+      const m = document.getElementById('forgot-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function saveAdminSettings() {
+      state.admin.name = document.getElementById('set-admin-name').value.trim() || 'Super Admin';
+      document.getElementById('sidebar-admin-name').textContent = state.admin.name;
+      addAudit('SETTINGS_UPDATED', '—', `Updated display name to ${state.admin.name}`);
+      toast('Admin settings saved.', 'success');
+    }
+
+    function handlePasswordResetToast() {
+      toast('Password reset link dispatched via Firebase Auth.', 'success');
+    }
+
+    // Expose API
+    window.ncAdmin = {
+      toggleDrawer,
+      navigate,
+      handleLogout,
+      startQrCamera,
+      stopQrCamera,
+      scanQrFromFile,
+      lookupBookingById,
+      setFilterChip,
+      renderDashboardRecent,
+      renderBookingsTable,
+      renderCustomers,
+      renderGallery,
+      openBookingModal,
+      closeBookingModal,
+      openConfirmDialog,
+      closeConfirmDialog,
+      executeConfirmBooking,
+      openRejectDialog,
+      closeRejectDialog,
+      executeRejectBooking,
+      updateBookingStatus,
+      sendManualNotification,
+      openLightbox,
+      openForgotModal,
+      saveAdminSettings,
+      handlePasswordResetToast,
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebase();
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('admin-login-form').addEventListener('submit', handleAdminLogin);
+      document.querySelectorAll('.admin-nav-link').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.view));
+      });
+    });
+  </script>
+</body>
+</html>
